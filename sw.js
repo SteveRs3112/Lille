@@ -1,5 +1,5 @@
 // Service worker : rend l'appli installable et consultable hors connexion.
-const CACHE = "lille-planning-v1";
+const CACHE = "lille-planning-v8";
 const FILES = ["./", "./index.html", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png"];
 
 self.addEventListener("install", e => {

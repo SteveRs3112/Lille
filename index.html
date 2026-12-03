@@ -11,24 +11,25 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Lille">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<title>Lille · vendredi 4 décembre</title>
+<title>Lille, 4 et 5 décembre</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600;800;900&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;800;900&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
 <style>
+  /* ---------- Jetons ---------- */
   :root {
-    --bg: #F3F2FA;
+    --bg: #F2F1FA;
     --surface: #FFFFFF;
-    --surface-2: #EBE9F7;
+    --surface-2: #EAE8F6;
     --ink: #120D36;
-    --muted: #5E5988;
-    --line: #DCD8F1;
+    --muted: #5C5786;
+    --line: #DAD6F0;
     --day: #0090B5;
     --dusk: #6A4CF5;
     --night: #DB1170;
     --shadow: 0 1px 2px rgba(18,13,54,.06), 0 14px 34px rgba(18,13,54,.09);
-    --radius: 24px;
+    --nav-h: 0px;
     color-scheme: light;
     box-sizing: border-box;
     padding-top: env(safe-area-inset-top, 0px);
@@ -40,7 +41,7 @@
       --surface: #151041;
       --surface-2: #1F1857;
       --ink: #F3F1FF;
-      --muted: #A7A1D6;
+      --muted: #A9A3D8;
       --line: #2B2470;
       --day: #22DCFF;
       --dusk: #A08CFF;
@@ -49,9 +50,13 @@
       color-scheme: dark;
     }
   }
+  /* Chaque jour a sa lumière : la nuit électrique du vendredi, le matin ambré du samedi */
+  body[data-day="ven"] { --h1: #13C7EE; --h2: #6A4CF5; --h3: #F0157A; --grad: linear-gradient(100deg, #7CF1FF, #FFFFFF 35%, #C8BCFF 60%, #FF6FB5); }
+  body[data-day="dim"] { --h1: #2BD9A0; --h2: #19A7CE; --h3: #F2C14E; --grad: linear-gradient(100deg, #B8FFE4, #FFFFFF 35%, #A6E9FF 60%, #FFE6A3); }
+  body[data-day="sam"] { --h1: #FFB020; --h2: #FF5A5F; --h3: #7B4CF5; --grad: linear-gradient(100deg, #FFE08A, #FFFFFF 35%, #FFB3A1 60%, #C9B6FF); }
+
   *, *::before, *::after { box-sizing: inherit; }
-  html, body { height: 100%; }
-  html { scroll-padding-top: calc(env(safe-area-inset-top, 0px) + 80px); }
+  html { scroll-padding-top: calc(env(safe-area-inset-top, 0px) + 90px); }
   body {
     margin: 0; background: var(--bg); color: var(--ink);
     font: 500 16px/1.55 Manrope, system-ui, -apple-system, "Segoe UI", sans-serif;
@@ -59,142 +64,115 @@
   }
   body::before {
     content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px);
-    z-index: 1000; background: var(--bg);
+    z-index: 1000; background: #0B0826;
   }
   a { color: inherit; }
+  button { font: inherit; }
 
   /* ---------- Hero ---------- */
   .hero {
     position: relative; overflow: hidden; isolation: isolate;
-    background: #0B0826; color: #fff;
-    padding: 44px 22px 96px;
+    background: #0B0826; color: #fff; padding: 36px 22px 108px;
   }
-  .hero .blob { position: absolute; border-radius: 50%; filter: blur(70px); z-index: -1; }
-  .b1 { width: 460px; height: 460px; background: #13C7EE; top: -220px; left: -160px; opacity: .75; }
-  .b2 { width: 420px; height: 420px; background: #6A4CF5; top: -40px; right: -120px; opacity: .8; }
-  .b3 { width: 520px; height: 520px; background: #F0157A; bottom: -360px; left: 30%; opacity: .7; }
+  .blob { position: absolute; border-radius: 50%; filter: blur(70px); z-index: -1; transition: background .8s ease; }
+  .b1 { width: 460px; height: 460px; background: var(--h1); top: -230px; left: -170px; opacity: .72; }
+  .b2 { width: 420px; height: 420px; background: var(--h2); top: -50px; right: -130px; opacity: .78; }
+  .b3 { width: 540px; height: 540px; background: var(--h3); bottom: -380px; left: 28%; opacity: .7; }
   .hero::after {
-    content: ""; position: absolute; inset: 0; z-index: -1; opacity: .18;
+    content: ""; position: absolute; inset: 0; z-index: -1; opacity: .16;
     background-image: radial-gradient(rgba(255,255,255,.9) 1px, transparent 1.2px);
     background-size: 22px 22px;
     -webkit-mask-image: linear-gradient(#000, transparent 85%); mask-image: linear-gradient(#000, transparent 85%);
   }
   .hero-inner { max-width: 1180px; margin: 0 auto; display: grid; gap: 22px; }
-  .kicker { margin: 0; font-weight: 700; font-size: 15px; opacity: .85; }
   h1 {
-    margin: 0; font: 900 clamp(76px, 22vw, 220px)/.82 Unbounded, system-ui, sans-serif;
-    letter-spacing: -.055em;
-    background: linear-gradient(100deg, #7CF1FF 0%, #FFFFFF 35%, #C8BCFF 60%, #FF6FB5 100%);
-    background-size: 220% 100%;
+    margin: 0; font: 900 clamp(84px, 24vw, 230px)/.8 Unbounded, system-ui, sans-serif; letter-spacing: -.06em;
+    background: var(--grad); background-size: 220% 100%;
     -webkit-background-clip: text; background-clip: text; color: transparent;
   }
-  .hero-row { display: flex; flex-wrap: wrap; gap: 12px; align-items: stretch; }
-  .glass {
+
+  /* Sélecteur de jour : deux billets */
+  .days { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; max-width: 720px; }
+  .day-btn {
+    position: relative; text-align: left; cursor: pointer; color: #fff;
+    border: 1px solid rgba(255,255,255,.22); border-radius: 22px; padding: 14px 16px 15px;
+    background: rgba(255,255,255,.08); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+    display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 2px 12px;
+    transition: background .25s, border-color .25s, transform .15s;
+  }
+  .day-btn:active { transform: scale(.98); }
+  .day-num { grid-row: span 2; font: 900 44px/1 Unbounded, sans-serif; letter-spacing: -.04em; }
+  .day-name { font: 800 16px/1.1 Manrope, sans-serif; }
+  .day-sub { font-size: 13px; opacity: .75; font-weight: 600; }
+  .day-btn[aria-pressed="true"] { background: #fff; color: #120D36; border-color: #fff; }
+  .day-btn[aria-pressed="true"] .day-num { background: linear-gradient(135deg, var(--h1), var(--h2) 50%, var(--h3)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+
+  .status {
+    display: flex; align-items: center; gap: 14px; max-width: 640px;
     background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.2);
     backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
     border-radius: 22px; padding: 14px 18px;
   }
-  .counter { display: flex; align-items: center; gap: 14px; flex: 1 1 320px; }
-  .counter-big { font: 800 clamp(30px, 8vw, 46px)/1 Unbounded, sans-serif; font-variant-numeric: tabular-nums; white-space: nowrap; }
-  .counter p { margin: 0; font-weight: 700; }
-  .fact { flex: 0 1 220px; font-size: 14px; }
-  .fact strong { display: block; font: 600 15px/1.2 Unbounded, sans-serif; margin-bottom: 4px; }
-  .fact span { opacity: .82; }
+  .status-big { font: 800 clamp(30px, 8vw, 44px)/1 Unbounded, sans-serif; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .status p { margin: 0; font-weight: 700; }
 
-  /* ---------- Onglets ---------- */
-  .tabs-bar { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 900; margin-top: -32px; padding: 0 20px; }
-  .tabs {
-    position: relative; max-width: 600px; margin: 0 auto; display: grid; grid-template-columns: repeat(4, 1fr);
+  /* ---------- Navigation ---------- */
+  .nav-wrap { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 900; margin-top: -32px; padding: 0 16px; }
+  .nav {
+    position: relative; max-width: 620px; margin: 0 auto; display: grid; grid-auto-flow: column; grid-auto-columns: 1fr;
     background: var(--surface); border-radius: 999px; padding: 6px; box-shadow: var(--shadow);
   }
-  .tabs .pill {
-    position: absolute; top: 6px; bottom: 6px; left: 6px; width: calc((100% - 12px) / 4); border-radius: 999px;
-    background: linear-gradient(110deg, var(--day), var(--dusk) 55%, var(--night));
-    transition: transform .35s cubic-bezier(.3,.9,.3,1);
+  .nav .pill {
+    position: absolute; top: 6px; bottom: 6px; left: 0; width: 0; border-radius: 999px;
+    background: linear-gradient(110deg, var(--h1), var(--h2) 55%, var(--h3));
+    transition: transform .38s cubic-bezier(.3,.9,.3,1), width .38s cubic-bezier(.3,.9,.3,1);
   }
-  .tabs .pill { transform: translateX(calc(var(--i, 0) * 100%)); }
   .tab {
-    position: relative; z-index: 1; border: 0; background: transparent; cursor: pointer;
-    font: 800 15px/1 Manrope, sans-serif; color: var(--muted); padding: 14px 4px; border-radius: 999px; white-space: nowrap;
-    transition: color .25s;
+    position: relative; z-index: 1; border: 0; background: transparent; cursor: pointer; color: var(--muted);
+    font: 800 14.5px/1 Manrope, sans-serif; padding: 12px 4px; border-radius: 999px;
+    display: flex; flex-direction: column; align-items: center; gap: 5px; transition: color .25s;
   }
+  .tab svg { width: 21px; height: 21px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
   .tab[aria-selected="true"] { color: #fff; }
-  @media (max-width: 480px) { .tab { font-size: 13px; padding: 13px 2px; } .tabs-bar { padding: 0 10px; } }
-
-  /* ---------- Resto & Activités ---------- */
-  .section-head { max-width: 760px; margin: 0 auto 20px; }
-  .section-head h2 { font: 800 clamp(26px, 6vw, 38px)/1.05 Unbounded, sans-serif; letter-spacing: -.03em; margin: 0 0 8px; }
-  .section-head p { margin: 0; color: var(--muted); }
-  .filters { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
-  .filter {
-    border: 1px solid var(--line); background: var(--surface); color: var(--ink); cursor: pointer;
-    font: 800 13.5px/1 Manrope, sans-serif; padding: 10px 14px; border-radius: 999px;
+  @media (min-width: 761px) { .tab { flex-direction: row; justify-content: center; gap: 8px; padding: 14px 8px; } }
+  /* Sur téléphone, la navigation devient une barre flottante en bas, à portée de pouce */
+  @media (max-width: 760px) {
+    :root { --nav-h: 86px; }
+    .hero { padding-bottom: 30px; }
+    .nav-wrap { position: fixed; top: auto; bottom: 0; left: 0; right: 0; margin: 0; padding: 0 12px calc(10px + env(safe-area-inset-bottom, 0px)); }
+    .nav { box-shadow: 0 10px 40px rgba(11,8,38,.35); border: 1px solid var(--line); }
+    .tab { font-size: 11.5px; padding: 9px 2px 8px; }
   }
-  .filter[aria-pressed="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
-  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 16px; }
-  .tile { background: var(--surface); border-radius: var(--radius); padding: 18px; box-shadow: var(--shadow); display: grid; gap: 12px; align-content: start; }
-  .tile[hidden] { display: none; }
-  .tile-head { display: grid; grid-template-columns: 64px 1fr; gap: 14px; align-items: center; }
-  .tile .thumb { width: 64px; height: 64px; border-radius: 18px; }
-  .tile .thumb svg { width: 34px; height: 34px; }
-  .tile h3 { margin: 0; font: 800 18px/1.2 Unbounded, sans-serif; letter-spacing: -.01em; }
-  .tile .where { margin: 3px 0 0; font-size: 13.5px; color: var(--muted); }
-  .meta { display: flex; flex-wrap: wrap; gap: 6px; }
-  .badge { font: 800 12.5px/1 Manrope, sans-serif; padding: 7px 10px; border-radius: 10px; background: var(--surface-2); }
-  .badge.star { background: color-mix(in srgb, var(--tone) 16%, var(--surface)); color: var(--tone); }
-  .hours { display: grid; grid-template-columns: auto 1fr; gap: 4px 12px; margin: 0; font-size: 14px; }
-  .hours dt { font-weight: 800; color: var(--tone); }
-  .hours dd { margin: 0; }
-  .hours dd.closed { color: var(--muted); text-decoration: line-through; }
-  .tile p.desc { margin: 0; font-size: 14.5px; }
-  .tile .actions { margin-top: 0; }
-  .source { max-width: 760px; margin: 20px auto 0; font-size: 13px; color: var(--muted); }
 
-
-  main { max-width: 1180px; margin: 0 auto; padding: 34px 20px 64px; }
+  main { max-width: 1180px; margin: 0 auto; padding: 36px 18px calc(56px + var(--nav-h)); }
   .panel[hidden] { display: none; }
+  .section-head { max-width: 760px; margin: 0 0 22px; }
+  .section-head h2 { font: 800 clamp(26px, 6vw, 40px)/1.05 Unbounded, sans-serif; letter-spacing: -.035em; margin: 0 0 8px; }
+  .section-head p { margin: 0; color: var(--muted); max-width: 60ch; }
+  .centered { max-width: 760px; margin-left: auto; margin-right: auto; }
+  .t-day { --tone: var(--day); } .t-dusk { --tone: var(--dusk); } .t-night { --tone: var(--night); }
 
   /* ---------- Timing ---------- */
-  .timing-wrap { max-width: 760px; margin: 0 auto; }
   ol.timeline { list-style: none; margin: 0; padding: 0; position: relative; }
   ol.timeline::before {
-    content: ""; position: absolute; left: 21px; top: 24px; bottom: 24px; width: 4px; border-radius: 4px;
+    content: ""; position: absolute; left: 21px; top: 26px; bottom: 26px; width: 4px; border-radius: 4px;
     background: linear-gradient(var(--day), var(--dusk) 55%, var(--night));
   }
+  body[data-day="sam"] ol.timeline::before { background: linear-gradient(var(--day), var(--dusk)); }
   .step { display: grid; grid-template-columns: 46px 1fr; gap: 14px; padding: 9px 0; }
   .node {
     width: 46px; height: 46px; border-radius: 50%; background: var(--bg); position: relative; z-index: 1;
     display: grid; place-items: center; font: 800 14px/1 Unbounded, sans-serif; color: var(--tone);
   }
-  .node::before { content: ""; position: absolute; inset: 6px; border-radius: 50%; border: 3px solid var(--tone); }
-  .step.done .node { color: #fff; }
+  .node::before { content: ""; position: absolute; inset: 6px; border-radius: 50%; border: 3px solid var(--tone); z-index: -1; }
+  .step.done .node, .step.now .node { color: #fff; }
   .step.done .node::before { background: var(--tone); }
   .step.now .node::before { background: var(--tone); box-shadow: 0 0 0 8px color-mix(in srgb, var(--tone) 22%, transparent), 0 0 24px var(--tone); }
-  .step.now .node { color: #fff; }
-  .t-day { --tone: var(--day); } .t-dusk { --tone: var(--dusk); } .t-night { --tone: var(--night); }
 
-  .card {
-    position: relative; overflow: hidden;
-    background: var(--surface); border-radius: var(--radius); padding: 18px 20px; box-shadow: var(--shadow);
-  }
-  .card::before { content: ""; position: absolute; inset: 0 auto 0 0; width: 5px; background: var(--tone); }
+  .card { position: relative; overflow: hidden; background: var(--surface); border-radius: 26px; padding: 18px 20px; box-shadow: var(--shadow); }
   .step.now .card { outline: 2px solid var(--tone); }
   .step.done .card { opacity: .5; }
   .card-body { display: grid; grid-template-columns: 84px 1fr; gap: 16px; align-items: start; }
-  .thumb {
-    width: 84px; height: 84px; border-radius: 20px; overflow: hidden; display: grid; place-items: center;
-    background:
-      radial-gradient(circle at 30% 20%, rgba(255,255,255,.35), transparent 55%),
-      linear-gradient(145deg, var(--tone), color-mix(in srgb, var(--tone) 35%, #0B0826));
-    box-shadow: 0 10px 24px color-mix(in srgb, var(--tone) 35%, transparent);
-  }
-  .thumb svg { width: 46px; height: 46px; fill: none; stroke: #fff; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
-  .thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
-  @media (max-width: 420px) {
-    .card-body { grid-template-columns: 64px 1fr; gap: 12px; }
-    .thumb { width: 64px; height: 64px; border-radius: 16px; }
-    .thumb svg { width: 36px; height: 36px; }
-  }
   .card-top { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }
   .moment { margin: 0; font-weight: 800; color: var(--tone); font-size: 14px; }
   .time { font: 800 26px/1 Unbounded, sans-serif; font-variant-numeric: tabular-nums; letter-spacing: -.02em; }
@@ -202,7 +180,37 @@
   .card h3.tbd { color: var(--night); }
   .addr { margin: 5px 0 0; font-size: 14px; color: var(--muted); }
   .note { margin: 10px 0 0; font-size: 15px; }
+  .booked {
+    display: inline-flex; align-items: center; gap: 6px; margin-top: 10px;
+    font: 800 12.5px/1 Manrope, sans-serif; padding: 7px 10px; border-radius: 10px;
+    background: color-mix(in srgb, #1DB97A 16%, var(--surface)); color: #12925F;
+  }
+  @media (prefers-color-scheme: dark) { .booked { color: #4FE3A6; } }
+  .alert {
+    margin: 12px 0 0; padding: 12px 14px; border-radius: 16px; font-size: 14px;
+    background: color-mix(in srgb, var(--tone) 12%, var(--surface)); border-left: 4px solid var(--tone);
+  }
+  .alert strong { display: block; margin-bottom: 4px; }
+  .alert ul { margin: 0; padding-left: 18px; }
   .actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+
+  .thumb {
+    width: 84px; height: 84px; border-radius: 22px; overflow: hidden; display: grid; place-items: center;
+    background:
+      radial-gradient(circle at 30% 20%, rgba(255,255,255,.35), transparent 55%),
+      linear-gradient(145deg, var(--tone), color-mix(in srgb, var(--tone) 35%, #0B0826));
+    box-shadow: 0 10px 24px color-mix(in srgb, var(--tone) 35%, transparent);
+  }
+  .thumb svg { width: 46px; height: 46px; fill: none; stroke: #fff; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+  .thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  @media (max-width: 460px) {
+    .card { padding: 16px; }
+    .card-body { grid-template-columns: 60px 1fr; gap: 12px; }
+    .thumb { width: 60px; height: 60px; border-radius: 17px; }
+    .thumb svg { width: 32px; height: 32px; }
+    .card h3 { font-size: 19px; }
+    .time { font-size: 21px; }
+  }
 
   .btn {
     display: inline-flex; align-items: center; gap: 6px; border: 0; cursor: pointer; text-decoration: none;
@@ -213,179 +221,290 @@
   .btn.primary { background: var(--ink); color: var(--bg); }
   .btn.ta { background: #34E0A1; color: #00291B; }
   .btn.check[aria-pressed="true"] { background: var(--tone); color: #fff; }
-  .btn:focus-visible, .tab:focus-visible, .stop-btn:focus-visible, input:focus-visible, textarea:focus-visible {
-    outline: 3px solid var(--dusk); outline-offset: 2px;
-  }
+  .btn:focus-visible, .tab:focus-visible, .day-btn:focus-visible, .stop-btn:focus-visible, .chip-btn:focus-visible,
+  input:focus-visible, textarea:focus-visible, select:focus-visible { outline: 3px solid var(--dusk); outline-offset: 2px; }
 
-  /* ---------- Itinéraire : plan + menu à droite ---------- */
-  .route-layout {
-    display: grid; grid-template-columns: 1fr 360px; gap: 16px;
-    height: min(78vh, 760px); min-height: 520px;
-  }
-  .map-box { position: relative; border-radius: 28px; overflow: hidden; box-shadow: var(--shadow); background: var(--surface-2); }
+  /* ---------- Plan ---------- */
+  .route-layout { display: grid; grid-template-columns: 1fr 360px; gap: 16px; height: min(78vh, 760px); min-height: 520px; }
+  .map-box { position: relative; border-radius: 30px; overflow: hidden; box-shadow: var(--shadow); background: var(--surface-2); }
   #map { position: absolute; inset: 0; }
   .map-badge {
     position: absolute; z-index: 500; left: 14px; top: 14px; pointer-events: none;
-    background: rgba(11,8,38,.72); color: #fff; backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+    background: rgba(11,8,38,.74); color: #fff; backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
     border-radius: 16px; padding: 10px 14px; font-size: 13px; font-weight: 700;
   }
   .map-badge strong { font: 800 15px/1.2 Unbounded, sans-serif; display: block; }
-  .side {
-    background: var(--surface); border-radius: 28px; box-shadow: var(--shadow);
-    display: flex; flex-direction: column; overflow: hidden;
-  }
-  .side-head { padding: 18px 20px 10px; }
+  .side { background: var(--surface); border-radius: 30px; box-shadow: var(--shadow); display: flex; flex-direction: column; overflow: hidden; }
+  .side-head { padding: 18px 20px 8px; }
   .side-head h2 { margin: 0; font: 800 18px/1.2 Unbounded, sans-serif; }
   .side-head p { margin: 4px 0 0; font-size: 13px; color: var(--muted); }
   .side ol { list-style: none; margin: 0; padding: 4px 10px 12px; overflow-y: auto; flex: 1; }
   .stop-btn {
     width: 100%; text-align: left; display: grid; grid-template-columns: 34px 1fr auto; gap: 10px; align-items: center;
     background: transparent; border: 0; color: var(--ink); cursor: pointer; padding: 10px; border-radius: 16px;
-    font: inherit;
   }
   .stop-btn:hover { background: var(--surface-2); }
   .stop-btn[aria-current="true"] { background: color-mix(in srgb, var(--tone) 16%, var(--surface)); }
-  .num {
-    width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center;
-    background: var(--tone); color: #fff; font: 800 13px/1 Unbounded, sans-serif;
-  }
+  .num { width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; background: var(--tone); color: #fff; font: 800 13px/1 Unbounded, sans-serif; }
   .stop-name { font-weight: 800; font-size: 15px; line-height: 1.2; }
   .stop-name small { display: block; font-weight: 600; font-size: 12.5px; color: var(--muted); margin-top: 2px; }
   .stop-time { font: 800 14px/1 Unbounded, sans-serif; color: var(--tone); }
   .stop-detail { padding: 2px 10px 12px 54px; }
-  .stop-detail .actions { margin-top: 4px; }
-  .near-title { margin: 12px 0 6px; font-size: 12.5px; font-weight: 800; color: var(--muted); }
+  .stop-detail .actions { margin-top: 6px; }
+  .mini-title { margin: 12px 0 6px; font-size: 12.5px; font-weight: 800; color: var(--muted); }
   .chips { display: flex; flex-wrap: wrap; gap: 6px; }
-  .chip {
-    font: 700 12.5px/1 Manrope, sans-serif; text-decoration: none; padding: 8px 10px; border-radius: 10px;
-    border: 1px solid var(--line); color: var(--ink);
-  }
-  .chip:hover { border-color: var(--tone); color: var(--tone); }
+  .chip { font: 700 12.5px/1 Manrope, sans-serif; text-decoration: none; padding: 8px 10px; border-radius: 10px; border: 1px solid var(--line); color: var(--ink); }
   .hint { font-size: 13px; color: var(--muted); margin: 4px 0 0; }
-
   @media (max-width: 900px) {
     .route-layout { grid-template-columns: 1fr; height: auto; min-height: 0; }
-    .map-box { height: 58vh; min-height: 360px; }
+    .map-box { height: 56vh; min-height: 340px; }
     .side ol { overflow: visible; }
   }
-
-  /* Marqueurs */
   .pin {
     width: 36px; height: 36px; border-radius: 50% 50% 50% 4px; transform: rotate(-45deg);
-    display: grid; place-items: center; border: 3px solid #fff;
-    box-shadow: 0 6px 16px rgba(0,0,0,.35), 0 0 0 0 var(--c);
-    background: var(--c);
+    display: grid; place-items: center; border: 3px solid #fff; background: var(--c);
+    box-shadow: 0 6px 16px rgba(0,0,0,.35);
   }
+  .bpin { width: 22px; height: 22px; border-radius: 50%; border: 3px solid #fff; background: var(--c); box-shadow: 0 4px 12px rgba(0,0,0,.35); }
+  .bpin.on { transform: scale(1.35); box-shadow: 0 0 0 6px color-mix(in srgb, var(--c) 35%, transparent), 0 4px 12px rgba(0,0,0,.35); }
+  .hpin { width: 34px; height: 34px; border-radius: 10px; background: #120D36; color: #fff; display: grid; place-items: center; border: 3px solid #fff; font: 800 13px/1 Unbounded, sans-serif; box-shadow: 0 6px 16px rgba(0,0,0,.35); }
+  .mepin { width: 18px; height: 18px; border-radius: 50%; background: #1E88FF; border: 3px solid #fff; box-shadow: 0 0 0 8px rgba(30,136,255,.25); }
+  #bmap { position: absolute; inset: 0; }
+  .k-cafe { --tone: #0090B5; } .k-resto { --tone: #DB1170; }
+  @media (prefers-color-scheme: dark) { .k-cafe { --tone: #22DCFF; } .k-resto { --tone: #FF3D96; } }
   .pin span { transform: rotate(45deg); color: #fff; font: 800 13px/1 Unbounded, sans-serif; }
   .pin.active { box-shadow: 0 6px 16px rgba(0,0,0,.35), 0 0 0 8px color-mix(in srgb, var(--c) 35%, transparent); }
   .leaflet-popup-content-wrapper { border-radius: 18px; background: var(--surface); color: var(--ink); box-shadow: var(--shadow); }
   .leaflet-popup-tip { background: var(--surface); }
   .leaflet-popup-content { margin: 14px 16px; font: 600 14px/1.4 Manrope, sans-serif; }
   .leaflet-popup-content strong { font: 800 15px/1.2 Unbounded, sans-serif; display: block; margin-bottom: 2px; }
-  .leaflet-container a.leaflet-popup-close-button { color: var(--muted); }
   .leaflet-control-zoom a { background: var(--surface) !important; color: var(--ink) !important; border-color: var(--line) !important; }
   .leaflet-control-attribution { font-size: 10px; }
 
-  /* ---------- Fenêtre de modification ---------- */
-  dialog {
-    border: 0; padding: 0; width: min(560px, 100%); max-width: 100%;
-    margin: auto auto 0; border-radius: 30px 30px 0 0; background: var(--surface); color: var(--ink);
+  /* ---------- Bars et activités ---------- */
+  .toolbar { display: grid; gap: 12px; margin: 0 0 22px; }
+  .from {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 10px;
+    background: var(--surface); border-radius: 22px; padding: 12px 14px; box-shadow: var(--shadow);
   }
+  .from label { font-weight: 800; font-size: 14px; }
+  .from select {
+    flex: 1 1 200px; font: 700 15px/1.2 Manrope, sans-serif; color: var(--ink); background: var(--surface-2);
+    border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px;
+  }
+  .geo-msg { flex-basis: 100%; margin: 0; font-size: 13px; color: var(--muted); }
+  .geo-msg:empty { display: none; }
+  .chip-row { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chip-btn {
+    border: 1px solid var(--line); background: var(--surface); color: var(--ink); cursor: pointer;
+    font: 800 13.5px/1 Manrope, sans-serif; padding: 10px 14px; border-radius: 999px;
+  }
+  .chip-btn[aria-pressed="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); gap: 16px; }
+  .tile { background: var(--surface); border-radius: 26px; padding: 18px; box-shadow: var(--shadow); display: grid; gap: 12px; align-content: start; }
+  .tile-head { display: grid; grid-template-columns: 60px 1fr; gap: 14px; align-items: center; }
+  .tile .thumb { width: 60px; height: 60px; border-radius: 17px; }
+  .tile .thumb svg { width: 32px; height: 32px; }
+  .tile h3 { margin: 0; font: 800 18px/1.2 Unbounded, sans-serif; letter-spacing: -.015em; }
+  .tile .where { margin: 3px 0 0; font-size: 13.5px; color: var(--muted); }
+  .meta { display: flex; flex-wrap: wrap; gap: 6px; }
+  .badge { font: 800 12.5px/1 Manrope, sans-serif; padding: 7px 10px; border-radius: 10px; background: var(--surface-2); }
+  .badge.tone { background: color-mix(in srgb, var(--tone) 16%, var(--surface)); color: var(--tone); }
+  .badge.dist { background: var(--ink); color: var(--bg); }
+  .hours { display: grid; grid-template-columns: auto 1fr; gap: 4px 12px; margin: 0; font-size: 14px; }
+  .hours dt { font-weight: 800; color: var(--tone); }
+  .hours dd { margin: 0; }
+  .hours dd.closed { color: var(--muted); }
+  .badge.ok { background: color-mix(in srgb, #1DB97A 16%, var(--surface)); color: #12925F; }
+  .badge.warn { background: color-mix(in srgb, #F2A93B 20%, var(--surface)); color: #9A5B00; }
+  @media (prefers-color-scheme: dark) { .badge.ok { color: #4FE3A6; } .badge.warn { color: #FFC56E; } }
+  .badge.star { background: var(--surface-2); }
+  .tile p.desc { margin: 0; font-size: 14.5px; }
+  .tile .actions { margin-top: 0; }
+  .empty { grid-column: 1 / -1; background: var(--surface); border-radius: 26px; padding: 24px; box-shadow: var(--shadow); }
+  .empty h3 { margin: 0 0 6px; font: 800 18px/1.2 Unbounded, sans-serif; }
+  .empty p { margin: 0; color: var(--muted); }
+  .source { margin: 22px 0 0; font-size: 13px; color: var(--muted); }
+
+  /* ---------- Modification ---------- */
+  dialog { border: 0; padding: 0; width: min(560px, 100%); max-width: 100%; margin: auto auto 0; border-radius: 30px 30px 0 0; background: var(--surface); color: var(--ink); }
   @media (min-width: 640px) { dialog { margin: auto; border-radius: 30px; } }
-  dialog::backdrop { background: rgba(8, 5, 30, .6); backdrop-filter: blur(6px); }
+  dialog::backdrop { background: rgba(8,5,30,.6); backdrop-filter: blur(6px); }
   dialog form { display: grid; gap: 12px; padding: 26px 22px calc(22px + env(safe-area-inset-bottom, 0px)); }
   dialog h2 { font: 800 22px/1.2 Unbounded, sans-serif; margin: 0 0 4px; }
   dialog label { display: grid; gap: 6px; font-size: 13px; font-weight: 800; color: var(--muted); }
-  input, textarea {
-    font: 600 16px/1.4 Manrope, sans-serif; color: var(--ink); background: var(--surface-2);
-    border: 1px solid var(--line); border-radius: 14px; padding: 12px; width: 100%;
-  }
+  input, textarea { font: 600 16px/1.4 Manrope, sans-serif; color: var(--ink); background: var(--surface-2); border: 1px solid var(--line); border-radius: 14px; padding: 12px; width: 100%; }
   textarea { min-height: 72px; resize: vertical; }
 
   footer { margin-top: 40px; display: flex; flex-wrap: wrap; gap: 12px; align-items: center; color: var(--muted); font-size: 14px; }
 
+  /* ---------- Mouvement : un seul moment fort, le titre ---------- */
   @media (prefers-reduced-motion: no-preference) {
     h1 { animation: sweep 2.4s cubic-bezier(.2,.8,.2,1) both; }
     @keyframes sweep { from { background-position: 100% 0; opacity: 0; transform: translateY(18px); } 30% { opacity: 1; } to { background-position: 0 0; transform: none; } }
     .step.now .node::before { animation: pulse 1.8s ease-in-out infinite; }
     @keyframes pulse { 50% { box-shadow: 0 0 0 14px transparent, 0 0 30px var(--tone); } }
+    ::view-transition-old(root), ::view-transition-new(root) { animation-duration: .35s; }
   }
-  @media (prefers-reduced-motion: reduce) { .tabs .pill { transition: none; } }
+  @media (prefers-reduced-motion: reduce) { .nav .pill { transition: none; } }
+  @media (max-width: 560px) {
+    .days { gap: 8px; }
+    .days .day-btn { grid-template-columns: 1fr; padding: 12px 10px; gap: 2px; }
+    .days .day-num { grid-row: auto; font-size: 32px; }
+    .days .day-name { font-size: 14px; }
+    .days .day-sub { display: none; }
+  }
 </style>
 </head>
-<body>
+<body data-day="ven">
 <header class="hero">
   <div class="blob b1" aria-hidden="true"></div>
   <div class="blob b2" aria-hidden="true"></div>
   <div class="blob b3" aria-hidden="true"></div>
   <div class="hero-inner">
-    <p class="kicker">Vendredi 4 décembre 2026</p>
     <h1>Lille</h1>
-    <div class="hero-row">
-      <div class="glass counter">
-        <span class="counter-big" id="big">--</span>
-        <p id="next"></p>
-      </div>
-      <div class="glass fact"><strong>Voiture</strong><span>Parking au métro CHU-Eurasanté, terminus ligne 1</span></div>
+    <div class="days" role="group" aria-label="Choisir le jour">
+      <button type="button" class="day-btn" data-day="ven" aria-pressed="true">
+        <span class="day-num">4</span><span class="day-name">Vendredi</span><span class="day-sub">La journée et la nuit</span>
+      </button>
+      <button type="button" class="day-btn" data-day="sam" aria-pressed="false">
+        <span class="day-num">5</span><span class="day-name">Samedi</span><span class="day-sub">Brasserie et estaminet</span>
+      </button>
+      <button type="button" class="day-btn" data-day="dim" aria-pressed="false">
+        <span class="day-num">6</span><span class="day-name">Dimanche</span><span class="day-sub">Brunch et musées gratuits</span>
+      </button>
+    </div>
+    <div class="status">
+      <span class="status-big" id="big">--</span>
+      <p id="next"></p>
     </div>
   </div>
 </header>
 
-<div class="tabs-bar">
-  <div class="tabs" role="tablist" aria-label="Sections" id="tabs">
+<div class="nav-wrap">
+  <nav class="nav" role="tablist" aria-label="Sections" id="nav">
     <span class="pill" aria-hidden="true"></span>
-    <button class="tab" role="tab" id="tab-timing" aria-controls="timing" data-tab="timing">Timing</button>
-    <button class="tab" role="tab" id="tab-itineraire" aria-controls="itineraire" data-tab="itineraire">Itinéraire</button>
-    <button class="tab" role="tab" id="tab-resto" aria-controls="resto" data-tab="resto">Resto</button>
-    <button class="tab" role="tab" id="tab-activites" aria-controls="activites" data-tab="activites">Activités</button>
-  </div>
+  </nav>
 </div>
 
 <main>
-  <section class="panel" id="timing" role="tabpanel" aria-labelledby="tab-timing">
-    <div class="timing-wrap"><ol class="timeline" id="timeline"></ol></div>
+  <section class="panel" id="timing" role="tabpanel" hidden>
+    <div class="centered"><ol class="timeline" id="timeline"></ol></div>
   </section>
 
-  <section class="panel" id="itineraire" role="tabpanel" aria-labelledby="tab-itineraire" hidden>
+  <section class="panel" id="itineraire" role="tabpanel" hidden>
     <div class="route-layout">
       <div class="map-box">
         <div id="map" role="region" aria-label="Plan de Lille avec les étapes"></div>
         <div class="map-badge" id="map-badge"></div>
       </div>
       <aside class="side" aria-label="Étapes de la journée">
-        <div class="side-head">
-          <h2>La journée</h2>
-          <p>Touchez une étape pour la voir sur le plan.</p>
-        </div>
+        <div class="side-head"><h2>La journée</h2><p>Touchez une étape pour la voir sur le plan.</p></div>
         <ol id="side-list"></ol>
       </aside>
     </div>
   </section>
 
-
-  <section class="panel" id="resto" role="tabpanel" aria-labelledby="tab-resto" hidden>
+  <section class="panel" id="bars" role="tabpanel" hidden>
     <div class="section-head">
-      <h2>Resto du week-end</h2>
-      <p>Les adresses repérées pour samedi et dimanche, avec leurs horaires. Pensez à réserver, ils sont souvent complets.</p>
-      <div class="filters" id="resto-filters">
-        <button type="button" class="filter" data-f="all" aria-pressed="true">Tous</button>
-        <button type="button" class="filter" data-f="satM" aria-pressed="false">Samedi midi</button>
-        <button type="button" class="filter" data-f="satS" aria-pressed="false">Samedi soir</button>
-        <button type="button" class="filter" data-f="sunM" aria-pressed="false">Dimanche midi</button>
-        <button type="button" class="filter" data-f="sunS" aria-pressed="false">Dimanche soir</button>
+      <h2>Bars à proximité</h2>
+      <p>Une sélection de 29 bars. Choisissez un point de départ et un rayon, puis triez par distance ou par note Google. Seuls les bars ouverts le jour choisi sont affichés.</p>
+    </div>
+    <div class="toolbar">
+      <div class="from">
+        <label for="from-select">Autour de</label>
+        <select id="from-select"></select>
+        <button type="button" class="btn primary" id="locate">Me localiser</button>
+        <p class="geo-msg" id="geo-msg" role="status"></p>
+      </div>
+      <div class="chip-row" id="radius" aria-label="Distance maximale">
+        <button type="button" class="chip-btn" data-r="200" aria-pressed="false">200 m</button>
+        <button type="button" class="chip-btn" data-r="400" aria-pressed="false">400 m</button>
+        <button type="button" class="chip-btn" data-r="600" aria-pressed="true">600 m</button>
+        <button type="button" class="chip-btn" data-r="99999" aria-pressed="false">Tous</button>
+      </div>
+      <div class="chip-row" id="bar-types" aria-label="Type de bar">
+        <button type="button" class="chip-btn" data-t="all" aria-pressed="true">Tous les bars</button>
+        <button type="button" class="chip-btn" data-t="biere" aria-pressed="false">Bières</button>
+        <button type="button" class="chip-btn" data-t="cocktail" aria-pressed="false">Cocktails</button>
+        <button type="button" class="chip-btn" data-t="vin" aria-pressed="false">Vin</button>
+        <button type="button" class="chip-btn" data-t="festif" aria-pressed="false">Ambiance festive</button>
+        <button type="button" class="chip-btn" data-t="picorer" aria-pressed="false">À picorer</button>
+        <button type="button" class="chip-btn" data-t="rock" aria-pressed="false">Rock et metal</button>
+        <button type="button" class="chip-btn" data-t="live" aria-pressed="false">Concerts</button>
+      </div>
+      <div class="chip-row" id="bar-sort" aria-label="Trier les bars">
+        <button type="button" class="chip-btn" data-s="dist" aria-pressed="true">Les plus proches</button>
+        <button type="button" class="chip-btn" data-s="note" aria-pressed="false">Les mieux notés</button>
+        <button type="button" class="chip-btn" data-s="open" aria-pressed="false">Ouverts maintenant</button>
       </div>
     </div>
-    <div class="grid" id="resto-list"></div>
-    <p class="source">Horaires et notes relevés sur Google en novembre 2026. Vérifiez avant de réserver, ils peuvent changer.</p>
+    <div class="grid" id="bar-list"></div>
+    <p class="source">Horaires relevés en novembre 2026, à vérifier avant d’y aller.</p>
   </section>
 
-  <section class="panel" id="activites" role="tabpanel" aria-labelledby="tab-activites" hidden>
+  <section class="panel" id="brunch" role="tabpanel" hidden>
+    <div class="section-head">
+      <h2>Brunch du dimanche</h2>
+      <p>40 adresses pour dimanche 6 décembre, rangées en cafés et en restos, avec la distance depuis l’hôtel et depuis votre position. Le dimanche, tout le monde brunche : réservez quand c’est possible.</p>
+    </div>
+    <div class="toolbar">
+      <div class="from">
+        <label>Distance depuis</label>
+        <span class="badge" id="brunch-from">Lille City Hotel</span>
+        <button type="button" class="btn primary" id="brunch-locate">Ajouter ma position</button>
+        <p class="geo-msg" id="brunch-msg" role="status"></p>
+      </div>
+      <div class="chip-row" id="brunch-kind" aria-label="Type d’adresse">
+        <button type="button" class="chip-btn" data-k="all" aria-pressed="true">Tout</button>
+        <button type="button" class="chip-btn" data-k="cafe" aria-pressed="false">Cafés</button>
+        <button type="button" class="chip-btn" data-k="resto" aria-pressed="false">Restos</button>
+      </div>
+      <div class="chip-row" id="brunch-filter" aria-label="Filtrer les brunchs">
+        <button type="button" class="chip-btn" data-b="all" aria-pressed="true">Toutes</button>
+        <button type="button" class="chip-btn" data-b="resa" aria-pressed="false">Réservables</button>
+        <button type="button" class="chip-btn" data-b="near" aria-pressed="false">À moins de 10 min</button>
+        <button type="button" class="chip-btn" data-b="note" aria-pressed="false">Les mieux notées</button>
+      </div>
+    </div>
+    <div class="grid" id="brunch-list"></div>
+    <p class="source">Voir aussi <a href="https://www.lelephant-voyageur.com/bonnes-adresses/meilleurs-brunchs-lille" target="_blank" rel="noopener">L’Éléphant Voyageur : les meilleurs brunchs de Lille</a> et <a href="https://lilleaddict.fr/actus-lille/ou-manger-un-brunch-a-lille-les-meilleures-adresses-selon-vos-votes.html" target="_blank" rel="noopener">Lille Addict : les meilleurs brunchs selon vos votes</a>. Horaires et notes relevés sur Google le 3 décembre. « À vérifier » signifie que nous n’avons pas trouvé d’information fiable sur la réservation : un coup de fil règle la question.</p>
+  </section>
+
+  <section class="panel" id="carte" role="tabpanel" hidden>
+    <div class="route-layout">
+      <div class="map-box">
+        <div id="bmap" role="region" aria-label="Carte des brunchs"></div>
+        <div class="map-badge" id="bmap-badge"><strong>Brunchs du dimanche</strong>Cafés en bleu, restos en rose</div>
+      </div>
+      <aside class="side" aria-label="Brunchs les plus proches">
+        <div class="side-head">
+          <h2>Les plus proches</h2>
+          <p id="bmap-from">Depuis le Lille City Hotel. Touchez une adresse pour la voir.</p>
+          <div class="actions"><button type="button" class="btn primary" id="bmap-locate">Afficher ma position</button></div>
+          <p class="geo-msg" id="bmap-msg" role="status"></p>
+        </div>
+        <ol id="bmap-list"></ol>
+      </aside>
+    </div>
+  </section>
+
+  <section class="panel" id="activites" role="tabpanel" hidden>
     <div class="section-head">
       <h2>Activités</h2>
-      <p>Les incontournables de Lille et quelques idées pour un week-end entre amis, en pleine période de Noël.</p>
+      <p>Ce qu’il y a à faire samedi 5 et dimanche 6 décembre, à pied depuis le Lille City Hotel, du plus proche au plus loin.</p>
+    </div>
+    <div class="toolbar">
+      <div class="chip-row" id="act-types" aria-label="Filtrer les activités">
+        <button type="button" class="chip-btn" data-c="all" aria-pressed="true">Toutes</button>
+        <button type="button" class="chip-btn" data-c="sam" aria-pressed="false">Samedi 5</button>
+        <button type="button" class="chip-btn" data-c="dim" aria-pressed="false">Dimanche 6</button>
+        <button type="button" class="chip-btn" data-c="free" aria-pressed="false">Gratuit</button>
+        <button type="button" class="chip-btn" data-c="jeu" aria-pressed="false">Jeux entre amis</button>
+      </div>
     </div>
     <div class="grid" id="activity-list"></div>
-    <p class="source">Plus d’idées sur le site de l’office de tourisme : <a href="https://www.lilletourism.com/" target="_blank" rel="noopener">lilletourism.com</a>. Horaires et tarifs à confirmer avant de vous déplacer.</p>
+    <p class="source">Programme relevé sur <a href="https://www.lille.fr/Actualites/Que-faire-a-Lille-ce-week-end" target="_blank" rel="noopener">lille.fr, « Que faire à Lille ce week-end ? »</a>, le 3 décembre. Temps de marche estimés depuis l’hôtel ; horaires et tarifs à confirmer.</p>
   </section>
 
   <footer>
@@ -398,7 +517,7 @@
   <form method="dialog" id="edit-form">
     <h2 id="edit-title">Modifier</h2>
     <label>Heure<input name="time" type="time" required></label>
-    <label>Lieu<input name="name" placeholder="Nom du restaurant"></label>
+    <label>Lieu<input name="name" placeholder="Nom du lieu"></label>
     <label>Adresse<input name="addr" placeholder="Rue, numéro"></label>
     <label>Note<textarea name="note" placeholder="Réservation, métro, idée…"></textarea></label>
     <label>Photo (facultatif)<input name="photo" type="url" placeholder="Lien d’une image, https://…"></label>
@@ -408,226 +527,524 @@
     </div>
   </form>
 </dialog>
-
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script>
-const STORE_KEY = "lille-planning-v3";
-const ROUTE_KEY = "lille-routes-v1";
+/* =========================================================
+   Données
+   ========================================================= */
+const STORE_KEY = "lille-planning-v4";
+const ROUTE_KEY = "lille-routes-v2";
 
-const DEFAULT_STEPS = [
-  { id: "parking", time: "11:30", moment: "Arrivée", name: "Parking métro CHU-Eurasanté", addr: "J25Q+6H Lille", plus: true, note: "Ligne 1 direction 4 Cantons, descendre à Rihour (environ 15 min).", lat: 50.60806, lng: 3.03894 },
-  { id: "hotel", via: "metro", time: "12:15", moment: "Bagages", name: "Lille City Hotel", addr: "57 Rue de Béthune, 59800 Lille", note: "Dépôt des bagages à la bagagerie, la chambre est disponible à partir de 14h.", lat: 50.6347, lng: 3.0613 },
-  { id: "midi", time: "13:00", moment: "Midi", name: "Costaud", addr: "17 Place du Vieux Marché aux Chevaux, 59800 Lille", note: "Réservé à 13h via TheFork. À 300 m de l’hôtel.", lat: 50.63266, lng: 3.06354 },
-  { id: "citadelle", time: "14:45", moment: "Après-midi", name: "Balade à la Citadelle", addr: "Citadelle de Lille", note: "Tour par le bois de Boulogne et le bord de la Deûle.", lat: 50.6415, lng: 3.0443 },
-  { id: "gouter", time: "16:45", moment: "Goûter", name: "Gaufre chez Méert", addr: "27 Rue Esquermoise, 59000 Lille", note: "Métro Rihour.", lat: 50.6378, lng: 3.0612 },
-  { id: "apero", time: "18:30", moment: "Apéro", name: "La Capsule", addr: "25 Rue des Trois Mollettes, Lille", note: "Bar à bières artisanales, 28 bières à la pression.", lat: 50.6411, lng: 3.0635 },
-  { id: "diner", time: "21:15", moment: "Dîner", name: "La Cour de la Ch’tite Brigitte", addr: "61 Rue de la Monnaie, 59800 Lille", note: "Salle sous verrière dans une cour intérieure.", lat: 50.64121, lng: 3.06235 },
-  { id: "digeo", time: "23:00", moment: "Digeo", name: "Maloot", addr: "3 Rue de la Barre, 59800 Lille", note: "", lat: 50.6394, lng: 3.0596 },
-  { id: "nuit", time: "00:00", moment: "Nuit", name: "Le Baron", addr: "30 Rue Pierre Mauroy, 59000 Lille", note: "Club techno, ouvre vers 23h45.", lat: 50.6370, lng: 3.0655 }
+const VEN_STEPS = [
+  { id: "parking", time: "11:30", moment: "Arrivée", name: "Parking métro CHU-Eurasanté", addr: "J25Q+6H Lille", plus: true, icon: "metro",
+    note: "Ligne 1 direction 4 Cantons, descendre à Rihour (environ 15 min). Le parking relais peut être complet en journée.", lat: 50.60806, lng: 3.03894 },
+  { id: "hotel", via: "metro", time: "12:15", moment: "Bagages", name: "Lille City Hotel", addr: "57 Rue de Béthune, 59800 Lille", icon: "valise",
+    note: "Dépôt des bagages à la bagagerie, la chambre est disponible à partir de 14h.", lat: 50.63350, lng: 3.06338 },
+  { id: "midi", time: "13:00", moment: "Midi", name: "Costaud", addr: "17 Place du Vieux Marché aux Chevaux, 59800 Lille", icon: "couverts",
+    booked: "Réservé à 13h via TheFork", note: "À deux pas de l’hôtel.", lat: 50.63266, lng: 3.06354,
+    ta: "https://www.tripadvisor.fr/Restaurant_Review-g187178-d26616999-Reviews-Costaud-Lille_Nord_Hauts_de_France.html" },
+  { id: "citadelle", time: "14:45", moment: "Après-midi", name: "Balade à la Citadelle", addr: "Citadelle de Lille", icon: "etoile",
+    note: "Tour par le bois de Boulogne et le bord de la Deûle.", lat: 50.64093, lng: 3.04458 },
+  { id: "gouter", time: "16:45", moment: "Goûter", name: "Gaufre chez Méert", addr: "27 Rue Esquermoise, 59000 Lille", icon: "gaufre",
+    note: "La gaufre fourrée à la vanille, spécialité historique de la maison. Métro Rihour.", lat: 50.63772, lng: 3.06199 },
+  { id: "apero", time: "18:30", moment: "Apéro", name: "La Capsule", addr: "25 Rue des Trois Mollettes, 59800 Lille", icon: "chope",
+    note: "Bar à bières artisanales, 28 bières à la pression.", lat: 50.64055, lng: 3.06019 },
+  { id: "diner", time: "21:15", moment: "Dîner", name: "La Cour de la Ch’tite Brigitte", addr: "61 Rue de la Monnaie, 59800 Lille", icon: "cloche",
+    booked: "Réservé à 21h15", note: "Salle sous verrière dans une cour intérieure.", lat: 50.64121, lng: 3.06235 },
+  { id: "digeo", time: "23:00", moment: "Digeo", name: "Maloot", addr: "3 Rue de la Barre, 59800 Lille", icon: "cocktail",
+    note: "Bar hi-fi : vinyles, cocktails et un vrai système son.", lat: 50.63882, lng: 3.05854 },
+  { id: "nuit", time: "00:00", moment: "Nuit", name: "Le Baron", addr: "30 Rue Pierre Mauroy, 59000 Lille", icon: "boule",
+    note: "Club techno, ouvre vers 23h45.", lat: 50.63655, lng: 3.06522 }
 ];
 
-const NEARBY = ["Boulangerie", "Pharmacie", "Distributeur", "Supérette", "Tabac", "Café"];
-const TA_LILLE_RESTOS = "https://www.tripadvisor.fr/Restaurants-g187178-Lille_Nord_Hauts_de_France.html";
+const SAM_STEPS = [
+  { id: "celestin", time: "11:00", moment: "Visite", name: "Brasserie Célestin", addr: "120 Rue Esquermoise, 59800 Lille", icon: "chope",
+    booked: "Visite réservée à 11h", mapLink: "https://maps.app.goo.gl/Pa3WAbnUKLrEVwQA8",
+    note: "Visite de la micro-brasserie puis dégustation de 3 bières artisanales.",
+    alert: { title: "Rendez-vous à 10h50", items: [
+      "Se présenter 10 minutes avant l’heure de la visite.",
+      "Les visites commencent à l’heure indiquée sur la réservation.",
+      "Aucun participant n’est accepté après 15 minutes de retard."
+    ] }, lat: 50.63891, lng: 3.05900 },
+  { id: "brigitte", time: "12:00", moment: "Déjeuner", name: "Estaminet La Ch’tite Brigitte", addr: "10 Rue des Bouchers, 59800 Lille", icon: "cloche",
+    booked: "Réservé à midi pile", note: "À environ 3 minutes à pied de la brasserie.", lat: 50.63848, lng: 3.05817 }
+];
 
+const DAYS = {
+  ven: { label: "Vendredi 4 décembre", date: [2026, 11, 4], steps: VEN_STEPS, tabs: ["timing", "itineraire", "bars", "activites"], barsFrom: "hotel",
+         soon: "C’est demain ! Rendez-vous à 11h30 au parking CHU-Eurasanté.", after: "Vendredi est passé, place à samedi !" },
+  sam: { label: "Samedi 5 décembre", date: [2026, 11, 5], steps: SAM_STEPS, tabs: ["timing", "activites", "bars"], barsFrom: "celestin",
+         soon: "C’est demain ! Rendez-vous à 10h50 devant la brasserie Célestin.", after: "Samedi est passé, place au brunch de dimanche !" },
+  dim: { label: "Dimanche 6 décembre", date: [2026, 11, 6], steps: [], tabs: ["brunch", "carte", "activites", "bars"], barsFrom: "base",
+         soon: "C’est demain ! Brunch et musées gratuits.", after: "Merci Lille, à la prochaine !" }
+};
+
+const TAB_INFO = {
+  carte: { label: "Carte", icon: '<path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/>' },
+  brunch: { label: "Brunch", icon: '<path d="M4 13h16a8 8 0 0 1-16 0z"/><path d="M8 9c0-2 2-2 2-4M12 9c0-2 2-2 2-4M16 9c0-2 2-2 2-4"/>' },
+  timing: { label: "Timing", icon: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>' },
+  itineraire: { label: "Itinéraire", icon: '<path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/>' },
+  bars: { label: "Bars", icon: '<path d="M6 4h12l-6 8z"/><path d="M12 12v7M8 20h8"/>' },
+  activites: { label: "Activités", icon: '<path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.5 6.7 19.4l1.2-6L3.4 9.3l6-.7z"/>' }
+};
+
+/* Illustrations des vignettes (dessin au trait, 48×48) */
+const ICONS = {
+  metro: '<rect x="12" y="6" width="24" height="30" rx="7"/><path d="M12 22h24M18 30h.01M30 30h.01M16 36l-4 6M32 36l4 6M18 12h12"/>',
+  valise: '<rect x="9" y="15" width="30" height="24" rx="4"/><path d="M18 15v-5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v5M9 25h30M16 39v3M32 39v3"/>',
+  couverts: '<path d="M15 6v14a4 4 0 0 0 4 4v18M11 6v10M19 6v10M32 42V6c-4 3-6 9-6 15 0 3 2 5 6 5"/>',
+  etoile: '<path d="M24 5l5 9 10-1-4 9 7 7-10 2-2 10-6-7-6 7-2-10-10-2 7-7-4-9 10 1z"/><circle cx="24" cy="24" r="5"/>',
+  gaufre: '<rect x="8" y="12" width="32" height="24" rx="6"/><path d="M8 20h32M8 28h32M16 12v24M24 12v24M32 12v24"/>',
+  chope: '<path d="M13 16h18v22a4 4 0 0 1-4 4h-10a4 4 0 0 1-4-4z"/><path d="M31 21h4a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3h-4M13 16a5 5 0 0 1 5-7 6 6 0 0 1 10 0 5 5 0 0 1 3 7M19 24v12M25 24v12"/>',
+  cloche: '<path d="M8 30h32M10 30a14 14 0 0 1 28 0M24 13v3M6 36h36"/><circle cx="24" cy="11" r="2"/>',
+  cocktail: '<path d="M10 9h28L24 26zM24 26v14M16 42h16M30 6l4-3"/><circle cx="31" cy="14" r="2"/>',
+  boule: '<circle cx="24" cy="25" r="13"/><path d="M24 6v6M11 25h26M24 12c-5 4-5 22 0 26M24 12c5 4 5 22 0 26M14 17h20M14 33h20"/>',
+  vin: '<path d="M16 6h16l-1 12a7 7 0 0 1-14 0zM24 25v15M17 42h14M16.5 14h15"/>',
+  musique: '<path d="M18 36V10l20-4v26"/><circle cx="13" cy="36" r="5"/><circle cx="33" cy="32" r="5"/>',
+  musee: '<path d="M6 18L24 7l18 11M9 18v18M17 18v18M31 18v18M39 18v18M5 40h38"/>',
+  sapin: '<path d="M24 5l9 13h-5l8 11h-6l7 10H11l7-10h-6l8-11h-5z"/><path d="M24 39v4"/>',
+  roue: '<circle cx="24" cy="21" r="14"/><circle cx="24" cy="21" r="2"/><path d="M24 7v28M10 21h28M14 11l20 20M34 11L14 31M17 43l7-20 7 20"/>',
+  beffroi: '<path d="M18 43V18l6-12 6 12v25M14 43h20M21 24h6M21 32h6"/><circle cx="24" cy="15" r="2"/>',
+  marche: '<path d="M7 18l4-10h26l4 10M7 18h34v4a5 5 0 0 1-10 0 5 5 0 0 1-7 0 5 5 0 0 1-7 0 5 5 0 0 1-10 0zM10 26v15h28V26"/>',
+  livre: '<path d="M24 12c-5-4-12-4-17-2v28c5-2 12-2 17 2 5-4 12-4 17-2V10c-5-2-12-2-17 2zM24 12v28"/>',
+  villa: '<path d="M6 40h36M10 40V22h16v18M26 30h12v10M10 22l8-8h18v16M30 18h4"/>',
+  piscine: '<path d="M6 30c3 0 3 2 6 2s3-2 6-2 3 2 6 2 3-2 6-2 3 2 6 2 3-2 6-2M6 38c3 0 3 2 6 2s3-2 6-2 3 2 6 2 3-2 6-2 3 2 6 2 3-2 6-2M16 26V10a4 4 0 0 1 8 0M32 26V10a4 4 0 0 0-8 0M16 16h16M16 22h16"/>',
+  gare: '<rect x="8" y="12" width="32" height="24" rx="3"/><path d="M8 20h32M16 36l-3 6M32 36l3 6M15 28h.01M33 28h.01M20 6h8"/>',
+  cathedrale: '<path d="M24 4v6M21 7h6M16 42V22l8-10 8 10v20M8 42V28l8-6M40 42V28l-8-6M6 42h36"/><path d="M21 42v-8a3 3 0 0 1 6 0v8"/>',
+  rues: '<path d="M10 42V14l8-6 8 6v28M26 42V20l6-5 6 5v22M6 42h36M15 22h6M15 30h6M30 26h4M30 33h4"/>',
+  maison: '<path d="M8 22L24 9l16 13M12 19v23h24V19"/><path d="M20 42V30h8v12"/>',
+  art: '<circle cx="24" cy="24" r="17"/><circle cx="17" cy="18" r="2.5"/><circle cx="26" cy="15" r="2.5"/><circle cx="32" cy="22" r="2.5"/><path d="M24 41a5 5 0 0 1 0-10 3 3 0 0 0 3-3"/>'
+};
+
+/* Bars : sélection du Vieux-Lille et du centre. Horaires du vendredi et du samedi en minutes (fermeture après minuit = au-delà de 1440). */
+const BARS = [
+  { name: "L’Entrepotes", type: "biere", label: "Bar de copains", addr: "8 Rue Royale", lat: 50.63921, lng: 3.05870, ven: [720, 1560], sam: [720, 1560], dim: [840, 1500], rating: 4.4, reviews: 331, star: "Frites offertes à chaque tournée",
+    desc: "Grand bar de copains ouvert sur le Vieux-Lille : 18 bières à la pression (pinte de pils à 4 €, dix pintes à 5 €), tireuse en libre-service, fléchettes et écrans pour le foot et le rugby. Les frites sont offertes à chaque tournée, dès 2 bières." },
+  { name: "Green House", type: "picorer", label: "Bar-cantine", addr: "2 Rue Faidherbe", lat: 50.63700, lng: 3.06534, ven: [600, 1380], sam: [600, 1380], dim: [600, 1320], rating: 4.6, reviews: 1308,
+    desc: "Grande salle lumineuse face à l’Opéra et à la Vieille Bourse. Pour picorer à l’apéro : tapas, planches, falafels et frites maison, avec bières pression, vins, cocktails et mocktails de saison." },
+  { name: "La Canopée", type: "picorer", label: "Bar-restaurant", addr: "286 Rue Solférino", lat: 50.62576, lng: 3.06480, ven: [1020, 1560], sam: [645, 1560], dim: [645, 1440], rating: 4.7, reviews: 2757,
+    desc: "Lieu branché pour partager des assiettes entre amis : poulet frit, nachos, houmous, tenders de champignons. Concerts de jazz certains soirs. Vite complet, réserver." },
+  { name: "Au Carré des Halles", type: "rock", label: "Bar rock et metal", addr: "3 Rue des Primeurs", lat: 50.63233, lng: 3.05326, ven: [960, 1560], sam: [960, 1560], dim: [1020, 1500], rating: 4.7, reviews: 647,
+    desc: "Le bar rock, metal, stoner et blues rock près des halles de Wazemmes. Ambiance tamisée et déco éclectique, large choix de bières pression et bouteilles, salle de répétition en cave. Carte bancaire à partir de 12 €." },
+  { name: "L’Atomic", type: "rock", label: "Bar rock et metal", addr: "138 Rue Solférino", lat: 50.63179, lng: 3.05362, ven: [960, 1560], sam: [960, 1560], dim: [960, 1500], rating: 4.6, reviews: 676,
+    desc: "Rock, punk, hard rock et metal, avec des vinyles collés aux murs et au plafond. Bières, cocktails à thème, shooters et rhums arrangés à prix doux, et une terrasse. On peut laisser un dessin sur un sous-bock au mur." },
+  { name: "La Bulle Café", type: "live", label: "Bar et salle de concert", addr: "47 Rue d’Arras, Maison Folie Moulins", lat: 50.62314, lng: 3.06777, ven: [1080, 1440], sam: [840, 1440], dim: [840, 1140], rating: 4.6, reviews: 167,
+    desc: "Bar tiers-lieu de la Maison Folie de Moulins : canapés, ping-pong, flipper, bières artisanales et une petite salle de concert d’une centaine de places. Regarder la programmation avant d’y aller." },
+  { name: "La Brat Cave", type: "live", label: "Salle de concert underground", addr: "113 Rue Barthélémy Delespaul", lat: 50.62416, lng: 3.06514, ven: null, sam: null, dim: null, rating: 4.7, reviews: 253, onShow: true,
+    desc: "Salle associative cachée au fond d’une salle d’arcade (adhésion à partir de 1 €). Concerts rock, metal, hardcore, mais aussi spectacles et expos. Plus une salle de concert qu’un bar : n’y aller que s’il y a une date." },
+  { name: "La Capsule", type: "biere", label: "Bar à bières", addr: "25 Rue des Trois Mollettes", lat: 50.64055, lng: 3.06019, ven: [1020, 1560], sam: [960, 1560],
+    dim: [1020, 1440], rating: 4.6, reviews: 2840,
+    desc: "28 bières à la pression, surtout locales, dont quelques lambics à la pompe. Grande cave voûtée en sous-sol pour les groupes." },
+  { name: "Beerchope", type: "biere", label: "Bar à bières", addr: "18 Rue de Gand", lat: 50.64156, lng: 3.06569, ven: [1020, 1560], sam: [930, 1560],
+    dim: [960, 1320], rating: 4.7, reviews: 786,
+    desc: "Une institution de la rue de Gand : bières du Nord à la pression, frigos bien garnis et ambiance rock des années 70." },
+  { name: "La Biche & le Renard", type: "biere", label: "Bar à bières craft", addr: "14 Rue de Gand", lat: 50.64149, lng: 3.06560, ven: [1020, 1560], sam: [960, 1560],
+    dim: [960, 1320], rating: 4.6, reviews: 643,
+    desc: "Bières de petites brasseries du monde entier, souvent en éditions limitées. Petit et chaleureux, déco chinée." },
+  { name: "Célestin", type: "biere", label: "Micro-brasserie", addr: "120 Rue Esquermoise", lat: 50.63891, lng: 3.05900, ven: [660, 1140], sam: [600, 1140],
+    rating: 4.7, reviews: 324,
+    desc: "La micro-brasserie de la visite du samedi. Boutique de bières maison, dégustation possible dans la salle de brassage." },
+  { name: "Café Society", type: "cocktail", label: "Cocktails et bières", addr: "1 bis Rue des Trois Couronnes", lat: 50.63730, lng: 3.06391, ven: [900, 1560], sam: [840, 1560],
+    dim: [900, 1440], rating: 4.6, reviews: 714,
+    desc: "Juste à côté de la Grand-Place : cocktails bien faits à prix doux, bonnes bières à la pression, étage réservable pour les groupes." },
+  { name: "Drops", type: "cocktail", label: "Cocktails de créateur", addr: "67 Rue Basse", lat: 50.63863, lng: 3.06034, ven: [1080, 1560], sam: [1020, 1560],
+    rating: 4.9, reviews: 162,
+    desc: "Cocktails inventifs servis avec humour, carte renouvelée régulièrement et petite cuisine au-dessus de la moyenne." },
+  { name: "La Barre", type: "cocktail", label: "Cocktails sur mesure", addr: "28 Rue de la Barre", lat: 50.63882, lng: 3.05730, ven: [1050, 1440], sam: [1050, 1440],
+    dim: [1050, 1440], rating: 4.9, reviews: 65,
+    desc: "Courte carte, mais le vrai plaisir est la « carte blanche » : le barman compose un cocktail selon vos goûts." },
+  { name: "Maloot", type: "festif", label: "Bar hi-fi et vinyles", addr: "3 Rue de la Barre", lat: 50.63882, lng: 3.05854, ven: [1080, 1560], sam: [1080, 1560],
+    rating: 4.6, reviews: 107,
+    desc: "Votre digeo du vendredi. Vinyles, système son de haute volée et cocktails ; on peut proposer un disque au DJ." },
+  { name: "Vespero", type: "cocktail", label: "Cocktails et vins", addr: "11 Rue de Gand", lat: 50.64163, lng: 3.06554, ven: [1080, 1560], sam: [1020, 1560],
+    rating: 5.0, reviews: 115,
+    desc: "Comme un salon un peu excentrique : cocktails soignés, planches de charcuterie. Petit, mieux vaut réserver." },
+  { name: "Quai des Bananas", type: "cocktail", label: "Bar à cocktails", addr: "84 Rue Royale", lat: 50.64191, lng: 3.05669, ven: [1020, 1560], sam: [1020, 1560],
+    rating: 4.8, reviews: 4129,
+    desc: "Une carte de cocktails immense et des « aquariums » à partager entre 3 et 10 personnes. Parfait à quatre." },
+  { name: "Angle 95", type: "cocktail", label: "Bar à cocktails", addr: "95 Rue Saint-André", lat: 50.64529, lng: 3.05651, ven: [1050, 1560], sam: [1050, 1560],
+    rating: 4.7, reviews: 207,
+    desc: "Cocktails maison dans un décor soigné. Ambiance lounge en début de soirée, plus dansante après 22h." },
+  { name: "Shelby Bar", type: "cocktail", label: "Bar secret", addr: "15 Rue Sainte-Anne", lat: 50.63552, lng: 3.06942, ven: [1080, 1560], sam: [1080, 1560],
+    dim: [1080, 1500], rating: 4.9, reviews: 438,
+    desc: "Un speakeasy façon années 20 : il faut sonner pour entrer. Cocktails racontés comme des histoires, concerts certains soirs." },
+  { name: "Les Frères Pinard", type: "vin", label: "Bar à vin", addr: "26 Rue des Vieux Murs", lat: 50.64048, lng: 3.06083, ven: [660, 1440], sam: [660, 1440],
+    dim: [1020, 1380], rating: 4.5, reviews: 1087,
+    desc: "Grande carte de vins et planches à composer soi-même. Beaucoup de place, dedans comme en terrasse." },
+  { name: "Au Gré du Vin", type: "vin", label: "Bar à vin", addr: "20 Rue Pétérinck", lat: 50.64110, lng: 3.06159, ven: [735, 1350], sam: [660, 1350],
+    dim: [780, 1080], rating: 4.8, reviews: 327,
+    desc: "Une pépite cachée du Vieux-Lille : conseils sur mesure et salle sous verrière remplie de plantes." },
+  { name: "La Cave du Présentoir", type: "vin", label: "Vins nature", addr: "32 Rue Royale", lat: 50.63993, lng: 3.05818, ven: [1020, 1440], sam: [720, 1440],
+    rating: 4.7, reviews: 141,
+    desc: "Petit bar à vins nature, intime. On décrit ce qu’on aime, on goûte avant de choisir." },
+  { name: "Jacqueline", type: "vin", label: "Bar à vin", addr: "27 Rue de Gand", lat: 50.64213, lng: 3.06594, ven: [1080, 1560], sam: [1080, 1560],
+    rating: 4.9, reviews: 52,
+    desc: "Bar à vin élégant de la rue de Gand, belle sélection et beaux verres, conseils avisés." },
+  { name: "JaJa", type: "vin", label: "Planches et vins", addr: "36 Rue Saint-André", lat: 50.64409, lng: 3.05858, ven: [1080, 1440], sam: [1080, 1440],
+    rating: 4.5, reviews: 722,
+    desc: "Ambiance chic et cosy, nombreux vins au verre, fromages et charcuteries de qualité." },
+  { name: "Bibi’s Café", type: "festif", label: "Bar de la Grand-Place", addr: "30 Place du Général de Gaulle", lat: 50.63701, lng: 3.06399, ven: [840, 1500], sam: [660, 1500],
+    dim: [660, 1380], rating: 4.6, reviews: 1115,
+    desc: "En plein cœur de la Grand-Place, équipe très accueillante, on vient pour un verre et on reste l’après-midi." },
+  { name: "Coucou", type: "festif", label: "Bar-terrasse", addr: "38 Place du Général de Gaulle", lat: 50.63729, lng: 3.06377, ven: [630, 1560], sam: [630, 1560],
+    dim: [630, 1380], rating: 4.4, reviews: 809,
+    desc: "Terrasse sur la Grand-Place, idéale pour regarder passer le monde du marché de Noël. Service parfois lent." },
+  { name: "Soultrain Café", type: "festif", label: "Cocktails et musique live", addr: "197 Boulevard de la Liberté", lat: 50.62994, lng: 3.06556, ven: [1050, 1560], sam: [1110, 1560],
+    rating: 4.7, reviews: 1663,
+    desc: "Cocktails à prix sages, tapas et soirées musicales. Ambiance qui monte en fin de soirée." },
+  { name: "Omega x Hyde", type: "festif", label: "Bar DJ", addr: "37 Rue Masséna", lat: 50.63274, lng: 3.05512, ven: [1020, 1560], sam: [1080, 1560],
+    dim: [1080, 1500], rating: 4.9, reviews: 177,
+    desc: "Rue Masséna, la rue des noctambules : DJ, prix raisonnables et équipe aux petits soins." },
+  { name: "Le Speakeasy", type: "festif", label: "Bar de quartier", addr: "47 Rue Masséna", lat: 50.63251, lng: 3.05515, ven: [1020, 1560], sam: [1020, 1560],
+    rating: 4.3, reviews: 311,
+    desc: "Le bar d’habitués de la rue Masséna, sans chichi. Bon point de départ pour une tournée des bars." }
+];
+const BAR_ICON = { biere: "chope", cocktail: "cocktail", vin: "vin", festif: "musique", picorer: "couverts", rock: "musique", live: "musique" };
+const BAR_TONE = { biere: "t-day", cocktail: "t-dusk", vin: "t-night", festif: "t-night", picorer: "t-day", rock: "t-night", live: "t-dusk" };
+
+/* Activités */
+const ACTIVITIES = [
+  { icon: "boule", tone: "t-night", jeu: true, name: "Bomb Squad", where: "1 rue des Arts", lat: 50.63768, lng: 3.06701,
+    sam: "10h–22h, sur réservation", dim: "10h–20h30, sur réservation",
+    desc: "Action game d’une heure, de 2 à 6 joueurs : désamorcer une bombe de peinture en réussissant cinq épreuves (calcul, lasers, sons, grille, mini-jeu de tank). Classement détaillé à la fin. À 4 : 30 € par personne, formule apéro en option à 18 €.",
+    link: "https://www.funbooker.com/fr/annonce/jeu-d-aventure-indoor-bomb-squad-a-lille-59/voir", linkLabel: "Réserver" },
+  { icon: "livre", tone: "t-dusk", jeu: true, name: "Quiz Room", where: "7 rue du Palais Rihour", lat: 50.63499, lng: 3.06181,
+    sam: "10h–23h30, sur réservation", dim: "13h–18h30, sur réservation",
+    desc: "Quiz façon plateau télé, sur pupitres à buzzer : six thèmes (musique, ciné et séries, sport, culture…), avec pièges pour bloquer ou voler les réponses des autres. En solo, duo ou trio, 23 € par personne. Aussi en version blind test ou « La taupe ».",
+    link: "https://www.funbooker.com/fr/presentation/quiz-room-lille/funpro", linkLabel: "Réserver" },
+  { icon: "musique", tone: "t-dusk", jeu: true, name: "Musi’Quiz", where: "10 boulevard Victor Hugo", lat: 50.62453, lng: 3.06780,
+    sam: "14h–minuit, sur réservation", dim: "14h–19h, sur réservation",
+    desc: "Blind tests et quiz musicaux sur un plateau de type télé, seul ou à deux par pupitre. 1h15 de jeu, de 4 à 18 joueurs, 24 € par personne à 4. Noté 5 sur 5 par près de 1 900 joueurs.",
+    link: "https://www.funbooker.com/fr/annonce/musiquiz-musical-a-lille-59-1/voir", linkLabel: "Réserver" },
+  { icon: "maison", tone: "t-day", name: "Le Reflet du Soleil", where: "34 rue du Plat", lat: 50.63237, lng: 3.06488,
+    sam: "9h–18h30, sur rendez-vous",
+    desc: "Institut et spa à 3 minutes de l’hôtel : massages personnalisés, drainage, soins. Très bien noté pour l’accueil. Fermé le dimanche : à caler samedi après-midi si l’envie d’une pause se fait sentir." },
+  { icon: "musee", tone: "t-dusk", name: "Palais des Beaux-Arts", where: "Place de la République", lat: 50.6306, lng: 3.0626,
+    sam: "10h–18h, payant", dim: "Gratuit : 1er dimanche du mois", free: "dim",
+    desc: "Collections permanentes gratuites dimanche (premier dimanche du mois). En ce moment : « Voyage à l’anglaise » autour de Turner et des artistes du Grand Tour, et la carte blanche à Sheila Hicks dans l’atrium. Les expositions temporaires peuvent rester payantes. Le dimanche gratuit attire du monde : y aller dès l’ouverture.",
+    link: "https://pba.lille.fr/" },
+  { icon: "sapin", tone: "t-night", name: "Village de Noël", where: "Place Rihour", lat: 50.6360, lng: 3.0610,
+    sam: "Ouvert, jusqu’à 22h", dim: "Ouvert", free: "both",
+    desc: "90 chalets d’artisans, commerçants et producteurs de Lille et de toute la France, jusqu’au 30 décembre. À faire à la nuit tombée.",
+    link: "https://www.lille.fr/Actualites/Village-de-Noel-de-Lille-2026" },
+  { icon: "musique", tone: "t-night", name: "Concerts et déambulations de Noël", where: "Centre, Vieux-Lille et secteur Gambetta", lat: 50.6365, lng: 3.0630,
+    sam: "15h–18h", dim: "15h–18h", free: "both",
+    desc: "Fanfare Bollywood avec musiciens et danseurs, et parade de deux grands chevaux blancs lumineux dans le centre. Gratuit, dans la rue : on tombe dessus en se baladant.",
+    link: "https://www.lille.fr/Actualites/Noel-2026-a-Lille-on-voit-les-choses-en-grand" },
+  { icon: "roue", tone: "t-night", name: "Grande roue", where: "Grand’Place", lat: 50.6369, lng: 3.0632,
+    sam: "Ouverte", dim: "Ouverte",
+    desc: "De retour jusqu’au 16 janvier, avec de nouvelles nacelles. Vue sur la Grand’Place, la Vieille Bourse et les toits illuminés : plus beau de nuit.",
+    link: "https://www.lille.fr/Actualites/Grande-roue-de-Lille" },
+  { icon: "art", tone: "t-dusk", name: "Exposition « République »", where: "Théâtre du Nord, Grand’Place", lat: 50.6368, lng: 3.0640,
+    sam: "Expo en cours", dim: "Expo en cours",
+    desc: "La photographe Bérangère Fromont saisit la jeunesse de la place de la République à Paris, lieu de révoltes et de calme. Jusqu’au 16 janvier. Courte visite entre deux verres." },
+  { icon: "livre", tone: "t-day", name: "Collection photo Pecqueur", where: "Médiathèque Jean Lévy", lat: 50.6331, lng: 3.0590,
+    sam: "Expo en cours", dim: "Horaires à vérifier",
+    desc: "Exposition inaugurale du nouveau Parcours Patrimoine : la collection de photographies anciennes léguée par Christian Pecqueur. Jusqu’au 20 mars.",
+    link: "https://www.lille.fr/Evenements/Collection-photographique-Pecqueur" },
+  { icon: "livre", tone: "t-day", name: "Vieille Bourse", where: "Grand’Place", lat: 50.6371, lng: 3.0640,
+    sam: "Cour en accès libre", dim: "Cour en accès libre", free: "both",
+    desc: "Joyau de la Renaissance flamande. Dans sa cour, bouquinistes et joueurs d’échecs : la pause idéale entre deux visites." },
+  { icon: "musee", tone: "t-dusk", name: "Opéra : Ermonela Jaho", where: "Opéra de Lille, place du Théâtre", lat: 50.6380, lng: 3.0660,
+    dim: "16h–18h, sur réservation",
+    desc: "Récital de la soprano albanaise, souvent comparée à Maria Callas pour son intensité dramatique. Belle occasion d’entrer dans la salle de l’Opéra.",
+    link: "https://www.lille.fr/Evenements/Ermonela-L-ame-en-feu", linkLabel: "Infos et billets" },
+  { icon: "beffroi", tone: "t-day", name: "Beffroi de l’Hôtel de Ville", where: "Place Augustin Laurent", lat: 50.6310, lng: 3.0700,
+    sam: "Horaires à vérifier", dim: "Horaires à vérifier",
+    desc: "104 mètres, classé à l’Unesco. Un peu plus de 400 marches, puis une vue à 360° sur la métropole. Réservation conseillée.",
+    link: "https://www.lille.fr/Votre-Mairie/La-mairie-de-Lille/L-hotel-de-ville-et-son-beffroi" },
+  { icon: "musique", tone: "t-dusk", name: "Forum « Machines for Music »", where: "Bazaar St-So, gare Saint-Sauveur", lat: 50.6300, lng: 3.0715,
+    sam: "15h–21h",
+    desc: "Le NAME festival présente instruments, synthés et outils de création musicale d’aujourd’hui et de demain. À combiner avec un verre au bar de la gare Saint-Sauveur.",
+    link: "https://www.lille.fr/Evenements/Name-Festival-presente-Forum-Machines-for-music" },
+  { icon: "chope", tone: "t-dusk", name: "Visite de la brasserie Célestin", where: "120 rue Esquermoise", lat: 50.63891, lng: 3.05900,
+    sam: "Réservé à 11h", reservedOn: "sam",
+    desc: "Visite de la micro-brasserie et dégustation de 3 bières. Rendez-vous à 10h50." },
+  { icon: "musee", tone: "t-day", name: "Musée de l’Hospice Comtesse", where: "32 rue de la Monnaie, Vieux-Lille", lat: 50.6404, lng: 3.0629,
+    sam: "Visite guidée 15h–16h", dim: "Gratuit : 1er dimanche du mois", free: "dim",
+    desc: "Ancien hôpital médiéval devenu musée d’art et d’histoire : la vie artistique et sociale de Lille de la Renaissance à la Révolution. Gratuit dimanche, comme le Palais des Beaux-Arts.",
+    link: "https://www.lille.fr/Evenements/De-l-hopital-medieval-au-musee-d-art-et-d-histoire-de-Lille3" },
+  { icon: "cathedrale", tone: "t-day", name: "Crypte de la cathédrale de la Treille", where: "Place Gilleson, Vieux-Lille", lat: 50.6410, lng: 3.0620,
+    sam: "15h–17h",
+    desc: "La crypte néogothique, nettoyée et mise en valeur par une scénographie lumineuse, ouverte les samedis après-midi. Juste à côté, la façade contemporaine en marbre translucide de la cathédrale.",
+    link: "https://www.lille.fr/Evenements/Decouverte-de-la-Crypte-neogothique" },
+  { icon: "rues", tone: "t-day", name: "Flânerie dans le Vieux-Lille", where: "Rue de la Monnaie, place aux Oignons, rue Royale", lat: 50.6405, lng: 3.0615,
+    sam: "À toute heure", dim: "À toute heure", free: "both",
+    desc: "Façades flamandes, pavés et boutiques de créateurs. Rue de la Monnaie, un périmètre de sécurité est en place autour des n° 44 à 48, mais la rue reste ouverte aux piétons et les commerces accessibles." },
+  { icon: "art", tone: "t-dusk", name: "Exposition « Éclats du rire ! »", where: "Tripostal, avenue Willy Brandt", lat: 50.6366, lng: 3.0748,
+    sam: "Expo en cours", dim: "Expo en cours",
+    desc: "Les 22 Fonds régionaux d’art contemporain réunis pour la première fois dans un même lieu, autour de l’humour et de l’audace. Jusqu’au 3 janvier.",
+    link: "https://www.lille.fr/Evenements/Eclats-du-rire" },
+  { icon: "maison", tone: "t-day", name: "Maison natale de Charles de Gaulle", where: "9 rue Princesse, Vieux-Lille", lat: 50.6439, lng: 3.0599,
+    sam: "Visites guidées 11h et 14h", dim: "Visites guidées 11h et 14h",
+    desc: "Avec un médiateur, les pièces d’une demeure familiale de la Belle Époque où est né le Général. La visite de 14h le samedi se cale bien après le déjeuner.",
+    link: "https://www.lille.fr/Evenements/Visite-guidee-de-la-Maison-natale-Charles-de-Gaulle5" },
+  { icon: "marche", tone: "t-day", name: "Marché de Wazemmes", where: "Place de la Nouvelle Aventure", lat: 50.6267, lng: 3.0503,
+    dim: "Matin, jusqu’à 14h", free: "dim",
+    desc: "Le Lille populaire, l’un des plus grands marchés de France, avec ses halles. Le dimanche, l’ambiance est à son maximum : idéal pour un brunch sur le pouce." }
+];
+const HOTEL = { lat: 50.63350, lng: 3.06338 };
+/* =========================================================
+   État et outils
+   ========================================================= */
+const enc = encodeURIComponent;
+const $ = id => document.getElementById(id);
+function esc(s) { return String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c])); }
+
+let day = "ven";
+let tab = "timing";
 let state = load();
-let editingId = null;
-let selectedId = null;
 
+function freshDay(d) { return { steps: structuredClone(DAYS[d].steps), done: {} }; }
 function load() {
+  const out = { ven: freshDay("ven"), sam: freshDay("sam"), dim: freshDay("dim") };
   try {
     const raw = localStorage.getItem(STORE_KEY);
     if (raw) {
-      const s = JSON.parse(raw);
-      if (Array.isArray(s.steps)) {
-        const fresh = DEFAULT_STEPS.find(x => x.id === "parking");
-        const p = s.steps.find(x => x.id === "parking");
-        if (p && !p.plus) Object.assign(p, { addr: fresh.addr, plus: true, lat: fresh.lat, lng: fresh.lng });
-        const ap = s.steps.find(x => x.id === "apero");
-        if (ap && !ap.note) ap.note = DEFAULT_STEPS.find(x => x.id === "apero").note;
-        const dg = s.steps.find(x => x.id === "digeo");
-        if (dg && dg.time === "22:30") dg.time = "23:00";
-        ["midi", "diner"].forEach(id => {
-          const cur = s.steps.find(x => x.id === id), def = DEFAULT_STEPS.find(x => x.id === id);
-          if (cur && (!cur.name || (id === "midi" && cur.name === "Costaud") || (id === "diner" && cur.name === "Au Vieux de la Vieille"))) Object.assign(cur, def);
-        });
-        return s;
-      }
+      const saved = JSON.parse(raw);
+      for (const d of ["ven", "sam"]) if (saved[d] && Array.isArray(saved[d].steps)) out[d] = saved[d];
+    } else {
+      // Reprise des modifications faites dans la version précédente (vendredi seulement)
+      const old = JSON.parse(localStorage.getItem("lille-planning-v3") || "null");
+      if (old && Array.isArray(old.steps)) out.ven = { steps: old.steps, done: old.done || {} };
     }
   } catch (e) {}
-  return { steps: structuredClone(DEFAULT_STEPS), done: {} };
+  // Les lieux d'origine reprennent leurs positions et informations à jour
+  for (const d of ["ven", "sam"]) {
+    out[d].steps.forEach(s => {
+      const def = DAYS[d].steps.find(x => x.id === s.id);
+      if (!def) return;
+      if (s.name === def.name || !s.name || ["Au Vieux de la Vieille"].includes(s.name)) {
+        Object.assign(s, { ...def, time: s.name === def.name ? s.time : def.time, photo: s.photo });
+      }
+    });
+    DAYS[d].steps.forEach(def => { if (!out[d].steps.some(s => s.id === def.id)) out[d].steps.push(structuredClone(def)); });
+  }
+  return out;
 }
 function save() { try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch (e) {} }
 
 /* ---------- Temps ---------- */
-const DAY_START = new Date(2026, 11, 4, 6, 0);
-const DAY_END = new Date(2026, 11, 5, 6, 0);
-function phase() { const d = new Date(); return d < DAY_START ? "avant" : d >= DAY_END ? "apres" : "jour"; }
-function daysLeft() { const t = new Date(); t.setHours(0,0,0,0); return Math.round((new Date(2026, 11, 4) - t) / 86400000); }
+function dayWindow(d) {
+  const [y, m, dd] = DAYS[d].date;
+  return [new Date(y, m, dd, 6, 0), new Date(y, m, dd + 1, 6, 0)];
+}
+function phase(d) { const n = new Date(), [a, b] = dayWindow(d); return n < a ? "avant" : n >= b ? "apres" : "jour"; }
+function daysLeft(d) { const t = new Date(); t.setHours(0, 0, 0, 0); const [y, m, dd] = DAYS[d].date; return Math.round((new Date(y, m, dd) - t) / 86400000); }
 function minutes(t) { const [h, m] = (t || "00:00").split(":").map(Number); const v = h * 60 + (m || 0); return h < 6 ? v + 1440 : v; }
-function nowMinutes() {
-  const p = phase(); if (p === "avant") return -1; if (p === "apres") return 99999;
-  const d = new Date(); const v = d.getHours() * 60 + d.getMinutes(); return d.getHours() < 6 ? v + 1440 : v;
+function nowMinutes(d) {
+  const p = phase(d); if (p === "avant") return -1; if (p === "apres") return 99999;
+  const n = new Date(); const v = n.getHours() * 60 + n.getMinutes(); return n.getHours() < 6 ? v + 1440 : v;
 }
 function tone(t) { const m = minutes(t); return m < 17 * 60 ? "t-day" : m < 21 * 60 ? "t-dusk" : "t-night"; }
 function toneColor(t) { return getComputedStyle(document.documentElement).getPropertyValue("--" + tone(t).slice(2)).trim(); }
+function hhmm(m) { m = ((m % 1440) + 1440) % 1440; const h = Math.floor(m / 60), mm = m % 60; return h + "h" + (mm ? String(mm).padStart(2, "0") : ""); }
+function sorted(d = day) { return [...state[d].steps].sort((a, b) => minutes(a.time) - minutes(b.time)); }
+const label = s => s.name || "Lieu à choisir";
+
+/* ---------- Distances ---------- */
+function meters(a, b) {
+  const R = 6371000, toR = x => x * Math.PI / 180;
+  const dLat = toR(b.lat - a.lat), dLng = toR(b.lng - a.lng);
+  const h = Math.sin(dLat / 2) ** 2 + Math.cos(toR(a.lat)) * Math.cos(toR(b.lat)) * Math.sin(dLng / 2) ** 2;
+  return 2 * R * Math.asin(Math.sqrt(h));
+}
+// À pied, les rues allongent le trajet d'environ 30 % par rapport à la ligne droite ; on marche à 80 m/min
+const walkMin = m => Math.max(1, Math.round(m * 1.3 / 80));
+function fmtKm(m) { return m < 1000 ? `${Math.round(m / 10) * 10} m` : `${(m / 1000).toFixed(1).replace(".", ",")} km`; }
+function fmtMin(sec) { const m = Math.max(1, Math.round(sec / 60)); return m < 60 ? `${m} min` : `${Math.floor(m / 60)} h ${String(m % 60).padStart(2, "0")}`; }
 
 /* ---------- Liens ---------- */
-function place(s) { return s.plus ? s.addr : [s.name, s.addr, "Lille"].filter(Boolean).join(", "); }
-const enc = encodeURIComponent;
-function mapUrl(s) { return "https://www.google.com/maps/search/?api=1&query=" + enc(place(s)); }
-function taUrl(s) { return "https://www.tripadvisor.fr/Search?q=" + enc(s.name + " Lille"); }
+function place(s) { return s.plus ? s.addr : [s.name, s.addr].filter(Boolean).join(", "); }
+function mapUrl(s) { return s.mapLink || "https://www.google.com/maps/search/?api=1&query=" + enc(place(s)); }
+function taUrl(s) { return s.ta || "https://www.tripadvisor.fr/Search?q=" + enc(s.name + " Lille"); }
 function dirUrl(a, b, mode) { return `https://www.google.com/maps/dir/?api=1&origin=${enc(place(a))}&destination=${enc(place(b))}&travelmode=${mode}`; }
 function nearUrl(k, s) { return "https://www.google.com/maps/search/?api=1&query=" + enc(k + " près de " + place(s)); }
-function esc(s) { return String(s || "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c])); }
-function sorted() { return [...state.steps].sort((a, b) => minutes(a.time) - minutes(b.time)); }
-const label = s => s.name || "Restaurant à choisir";
 
-
-/* ---------- Vignettes : une illustration par étape, ou votre photo ---------- */
-const ICONS = {
-  parking: '<rect x="12" y="6" width="24" height="30" rx="7"/><path d="M12 22h24M18 30h.01M30 30h.01M16 36l-4 6M32 36l4 6M18 12h12"/>',
-  hotel: '<rect x="9" y="15" width="30" height="24" rx="4"/><path d="M18 15v-5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v5M9 25h30M16 39v3M32 39v3"/>',
-  midi: '<path d="M15 6v14a4 4 0 0 0 4 4v18M11 6v10M19 6v10M32 42V6c-4 3-6 9-6 15 0 3 2 5 6 5"/>',
-  citadelle: '<path d="M24 5l5 9 10-1-4 9 7 7-10 2-2 10-6-7-6 7-2-10-10-2 7-7-4-9 10 1z"/><circle cx="24" cy="24" r="5"/>',
-  gouter: '<rect x="8" y="12" width="32" height="24" rx="6"/><path d="M8 20h32M8 28h32M16 12v24M24 12v24M32 12v24"/>',
-  apero: '<path d="M13 16h18v22a4 4 0 0 1-4 4h-10a4 4 0 0 1-4-4z"/><path d="M31 21h4a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3h-4M13 16a5 5 0 0 1 5-7 6 6 0 0 1 10 0 5 5 0 0 1 3 7M19 24v12M25 24v12"/>',
-  diner: '<path d="M8 30h32M10 30a14 14 0 0 1 28 0M24 13v3M6 36h36"/><circle cx="24" cy="11" r="2"/>',
-  digeo: '<path d="M10 9h28L24 26zM24 26v14M16 42h16M30 6l4-3"/><circle cx="31" cy="14" r="2"/>',
-  nuit: '<circle cx="24" cy="25" r="13"/><path d="M24 6v6M11 25h26M24 12c-5 4-5 22 0 26M24 12c5 4 5 22 0 26M14 17h20M14 33h20"/>'
-};
 function thumb(s) {
-  const icon = `<svg viewBox="0 0 48 48" aria-hidden="true">${ICONS[s.id] || ICONS.diner}</svg>`;
-  if (s.photo) {
-    return `<div class="thumb"><img src="${esc(s.photo)}" alt="${esc(label(s))}" loading="lazy" onerror="this.replaceWith(document.createRange().createContextualFragment(this.dataset.fallback))" data-fallback='${icon}'></div>`;
-  }
-  return `<div class="thumb">${icon}</div>`;
+  const svg = `<svg viewBox="0 0 48 48" aria-hidden="true">${ICONS[s.icon] || ICONS.couverts}</svg>`;
+  if (s.photo) return `<div class="thumb"><img src="${esc(s.photo)}" alt="${esc(label(s))}" loading="lazy" onerror="this.parentNode.innerHTML=this.dataset.fb" data-fb='${svg}'></div>`;
+  return `<div class="thumb">${svg}</div>`;
 }
 
-/* ---------- Onglet Timing ---------- */
-function renderTiming() {
-  const steps = sorted(), n = nowMinutes();
-  let currentId = null; steps.forEach(s => { if (minutes(s.time) <= n) currentId = s.id; });
-
-  document.getElementById("timeline").innerHTML = steps.map((s, i) => {
-    const done = !!state.done[s.id], tbd = !s.name;
-    const cls = ["step", tone(s.time), done ? "done" : "", s.id === currentId && !done ? "now" : ""].join(" ");
-    return `<li class="${cls}">
-      <span class="node" aria-hidden="true">${i + 1}</span>
-      <div class="card">
-       <div class="card-body">
-        ${thumb(s)}
-        <div>
-        <div class="card-top"><p class="moment">${esc(s.moment)}</p><span class="time">${esc(s.time)}</span></div>
-        <h3 class="${tbd ? "tbd" : ""}">${esc(label(s))}</h3>
-        ${s.addr ? `<p class="addr">${esc(s.addr)}</p>` : ""}
-        ${s.note ? `<p class="note">${esc(s.note)}</p>` : ""}
-        <div class="actions">
-          ${tbd ? `<a class="btn ta" href="${TA_LILLE_RESTOS}" target="_blank" rel="noopener">Idées TripAdvisor</a>`
-                : `<button type="button" class="btn primary" data-show="${s.id}">Voir sur le plan</button>
-                   <a class="btn ta" href="${taUrl(s)}" target="_blank" rel="noopener">TripAdvisor</a>`}
-          <button type="button" class="btn" data-edit="${s.id}">${tbd ? "Choisir" : "Modifier"}</button>
-          <button type="button" class="btn check" data-done="${s.id}" aria-pressed="${done}">${done ? "Fait ✓" : "Fait ?"}</button>
-        </div>
-        </div>
-       </div>
-      </div>
-    </li>`;
-  }).join("");
-
-  const upcoming = steps.find(s => !state.done[s.id] && minutes(s.time) > n);
-  const p = phase(), big = document.getElementById("big");
+/* =========================================================
+   En-tête : jour, compteur
+   ========================================================= */
+function renderStatus() {
+  const steps = sorted(), n = nowMinutes(day), p = phase(day), big = $("big");
+  const upcoming = steps.find(s => !state[day].done[s.id] && minutes(s.time) > n);
   let txt;
   if (p === "avant") {
-    const j = daysLeft();
+    const j = daysLeft(day);
     big.textContent = j <= 0 ? "J" : "J-" + j;
-    txt = j <= 1 ? "C’est demain ! Rendez-vous à 11h30 au parking CHU-Eurasanté." : "avant le départ pour Lille.";
+    txt = j <= 1 ? DAYS[day].soon : `avant ${DAYS[day].label.toLowerCase()}.`;
   } else if (p === "apres") {
-    big.textContent = "✓"; txt = "Journée terminée. Place aux retrouvailles de samedi !";
+    big.textContent = "✓"; txt = DAYS[day].after;
   } else {
     const d = new Date();
     big.textContent = String(d.getHours()).padStart(2, "0") + ":" + String(d.getMinutes()).padStart(2, "0");
-    txt = upcoming ? `Ensuite à ${upcoming.time} : ${label(upcoming)}.` : "Samedi, on rejoint les amis !";
+    txt = upcoming ? `Ensuite à ${upcoming.time} : ${label(upcoming)}.` : DAYS[day].after;
   }
-  const toChoose = steps.filter(s => !s.name).map(s => s.moment.toLowerCase());
-  if (toChoose.length && p !== "apres") txt += ` À définir : ${toChoose.join(" et ")}.`;
-  document.getElementById("next").textContent = txt;
+  $("next").textContent = txt;
 }
 
-/* ---------- Onglet Itinéraire ---------- */
-let map, markerLayer, lineLayer, tiles;
+/* =========================================================
+   Navigation
+   ========================================================= */
+function buildNav() {
+  const nav = $("nav");
+  nav.querySelectorAll(".tab").forEach(b => b.remove());
+  DAYS[day].tabs.forEach(t => {
+    const b = document.createElement("button");
+    b.className = "tab"; b.setAttribute("role", "tab"); b.dataset.tab = t; b.id = "tab-" + t;
+    b.setAttribute("aria-controls", t);
+    b.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true">${TAB_INFO[t].icon}</svg><span>${TAB_INFO[t].label}</span>`;
+    b.addEventListener("click", () => go(day, t));
+    nav.appendChild(b);
+  });
+}
+function movePill() {
+  const active = $("nav").querySelector('.tab[aria-selected="true"]'), pill = $("nav").querySelector(".pill");
+  if (!active) return;
+  pill.style.width = active.offsetWidth + "px";
+  pill.style.transform = `translateX(${active.offsetLeft}px)`;
+}
+function show(d, t) {
+  const dayChanged = d !== day;
+  day = d;
+  if (!DAYS[day].tabs.includes(t)) t = DAYS[day].tabs[0];
+  tab = t;
+  document.body.dataset.day = day;
+  document.querySelectorAll(".day-btn").forEach(b => b.setAttribute("aria-pressed", b.dataset.day === day));
+  if (dayChanged || !$("nav").querySelector(".tab")) buildNav();
+  $("nav").querySelectorAll(".tab").forEach(b => b.setAttribute("aria-selected", b.dataset.tab === tab));
+  document.querySelectorAll(".panel").forEach(p => { p.hidden = p.id !== tab; p.setAttribute("aria-labelledby", "tab-" + p.id); });
+  renderStatus();
+  if (tab === "timing") renderTiming();
+  if (tab === "itineraire") { const first = !map; initMap(); renderSide(); drawMap(first || dayChanged); setTimeout(() => map && map.invalidateSize(), 60); }
+  if (tab === "bars") { fillFrom(dayChanged); renderBars(); }
+  if (tab === "activites") renderActivities();
+  if (tab === "brunch") renderBrunch();
+  if (tab === "carte") { renderBmapList(); initBrunchMap(); setTimeout(() => bmap && bmap.invalidateSize(), 60); }
+  requestAnimationFrame(movePill);
+}
+function go(d, t) {
+  const run = () => { history.replaceState(null, "", `#${d}-${t}`); show(d, t); };
+  if (d !== day && document.startViewTransition && !matchMedia("(prefers-reduced-motion: reduce)").matches) document.startViewTransition(run);
+  else run();
+}
+function fromHash() {
+  const [d, t] = location.hash.slice(1).split("-");
+  return [DAYS[d] ? d : defaultDay(), t || "timing"];
+}
+function defaultDay() { return phase("sam") === "apres" ? "dim" : phase("ven") === "apres" ? "sam" : "ven"; }
+document.querySelectorAll(".day-btn").forEach(b => b.addEventListener("click", () => go(b.dataset.day, tab)));
+window.addEventListener("hashchange", () => show(...fromHash()));
+window.addEventListener("resize", movePill);
+
+/* =========================================================
+   Timing
+   ========================================================= */
+function renderTiming() {
+  const steps = sorted(), n = nowMinutes(day);
+  let currentId = null; steps.forEach(s => { if (minutes(s.time) <= n) currentId = s.id; });
+  const hasMap = DAYS[day].tabs.includes("itineraire");
+  $("timeline").innerHTML = steps.map((s, i) => {
+    const done = !!state[day].done[s.id];
+    const cls = ["step", tone(s.time), done ? "done" : "", s.id === currentId && !done ? "now" : ""].join(" ");
+    return `<li class="${cls}">
+      <span class="node" aria-hidden="true">${i + 1}</span>
+      <div class="card"><div class="card-body">
+        ${thumb(s)}
+        <div>
+          <div class="card-top"><p class="moment">${esc(s.moment)}</p><span class="time">${esc(s.time)}</span></div>
+          <h3 class="${s.name ? "" : "tbd"}">${esc(label(s))}</h3>
+          ${s.addr && !s.plus ? `<p class="addr">${esc(s.addr)}</p>` : ""}
+          ${s.booked ? `<span class="booked">✓ ${esc(s.booked)}</span>` : ""}
+          ${s.note ? `<p class="note">${esc(s.note)}</p>` : ""}
+          ${s.alert ? `<div class="alert"><strong>${esc(s.alert.title)}</strong><ul>${s.alert.items.map(x => `<li>${esc(x)}</li>`).join("")}</ul></div>` : ""}
+          <div class="actions">
+            ${hasMap && s.lat != null ? `<button type="button" class="btn primary" data-show="${s.id}">Voir sur le plan</button>`
+                                      : `<a class="btn primary" href="${mapUrl(s)}" target="_blank" rel="noopener">Google Maps</a>`}
+            ${s.name && s.id !== "parking" ? `<a class="btn ta" href="${taUrl(s)}" target="_blank" rel="noopener">TripAdvisor</a>` : ""}
+            <button type="button" class="btn" data-edit="${s.id}">Modifier</button>
+            <button type="button" class="btn check" data-done="${s.id}" aria-pressed="${done}">${done ? "Fait ✓" : "Fait ?"}</button>
+          </div>
+        </div>
+      </div></div>
+    </li>`;
+  }).join("");
+}
+
+/* =========================================================
+   Itinéraire (vendredi)
+   ========================================================= */
+let map, markerLayer, lineLayer, tiles, labelsLayer, selectedId = null;
 const markers = {};
+let legs = {};
+try { legs = JSON.parse(localStorage.getItem(ROUTE_KEY)) || {}; } catch (e) {}
+const legKey = (a, b) => [a.lat, a.lng, b.lat, b.lng].map(v => (+v).toFixed(5)).join(",");
 
 function initMap() {
   if (map || !window.L) return;
-  map = L.map("map", { zoomControl: false, maxZoom: 16, scrollWheelZoom: true, attributionControl: true }).setView([50.633, 3.056], 13);
+  map = L.map("map", { zoomControl: false, maxZoom: 16 }).setView([50.633, 3.056], 13);
+  L.control.zoom({ position: "bottomright" }).addTo(map);
   const dark = matchMedia("(prefers-color-scheme: dark)");
-  // Fond Esri gris clair / gris foncé : gratuit, sans clé, fonctionne aussi en ouvrant le fichier en local
-  const esri = name => `https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/${name}/MapServer/tile/{z}/{y}/{x}`;
-  let labels;
+  const esri = n => `https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/${n}/MapServer/tile/{z}/{y}/{x}`;
   const setTiles = () => {
     if (tiles) map.removeLayer(tiles);
-    if (labels) map.removeLayer(labels);
-    const d = dark.matches ? "Dark" : "Light";
-    tiles = L.tileLayer(esri(`World_${d}_Gray_Base`), {
-      maxZoom: 16, maxNativeZoom: 16, attribution: "Fond de carte &copy; Esri, HERE, Garmin, &copy; contributeurs OpenStreetMap"
-    }).addTo(map);
-    labels = L.tileLayer(esri(`World_${d}_Gray_Reference`), { maxZoom: 16, maxNativeZoom: 16, pane: "overlayPane" }).addTo(map);
+    if (labelsLayer) map.removeLayer(labelsLayer);
+    const v = dark.matches ? "Dark" : "Light";
+    tiles = L.tileLayer(esri(`World_${v}_Gray_Base`), { maxZoom: 16, maxNativeZoom: 16, attribution: "Fond de carte &copy; Esri, HERE, Garmin, &copy; contributeurs OpenStreetMap" }).addTo(map);
+    labelsLayer = L.tileLayer(esri(`World_${v}_Gray_Reference`), { maxZoom: 16, maxNativeZoom: 16 }).addTo(map);
   };
   setTiles();
-  dark.addEventListener?.("change", () => { setTiles(); drawMap(); });
-  L.control.zoom({ position: "bottomright" }).addTo(map);
+  dark.addEventListener?.("change", () => { setTiles(); drawMap(false); });
   markerLayer = L.layerGroup().addTo(map);
   lineLayer = L.layerGroup().addTo(map);
-  drawMap(true);
   computeLegs();
 }
-
+function legText(a, b) {
+  if (!a || a.lat == null || b.lat == null) return "";
+  if (b.via === "metro") return " · métro ligne 1";
+  const l = legs[legKey(a, b)];
+  return l && l.coords ? ` · ${fmtMin(l.duration)} à pied` : "";
+}
 function drawMap(fit) {
   if (!map) return;
   markerLayer.clearLayers(); lineLayer.clearLayers();
-  const steps = sorted();
-  const located = [];
+  const steps = sorted(), located = steps.filter(s => s.lat != null);
   steps.forEach((s, i) => {
     if (s.lat == null) return;
-    const c = toneColor(s.time);
-    const icon = L.divIcon({
-      className: "", iconSize: [36, 36], iconAnchor: [18, 36], popupAnchor: [0, -34],
-      html: `<div class="pin ${s.id === selectedId ? "active" : ""}" style="--c:${c}"><span>${i + 1}</span></div>`
-    });
+    const icon = L.divIcon({ className: "", iconSize: [36, 36], iconAnchor: [18, 36], popupAnchor: [0, -34],
+      html: `<div class="pin ${s.id === selectedId ? "active" : ""}" style="--c:${toneColor(s.time)}"><span>${i + 1}</span></div>` });
     const m = L.marker([s.lat, s.lng], { icon, title: label(s) }).addTo(markerLayer);
-    m.bindPopup(`<strong>${esc(label(s))}</strong>${esc(s.time)} · ${esc(s.moment)}${s.addr ? "<br>" + esc(s.addr) : ""}`);
+    m.bindPopup(`<strong>${esc(label(s))}</strong>${esc(s.time)}, ${esc(s.moment.toLowerCase())}${s.addr && !s.plus ? "<br>" + esc(s.addr) : ""}`);
     m.on("click", () => select(s.id, false));
     markers[s.id] = m;
-    located.push(s);
   });
-  // Tronçons entre deux étapes consécutives, toutes deux placées sur le plan
   steps.forEach((b, i) => {
     const a = steps[i - 1];
     if (!a || a.lat == null || b.lat == null) return;
-    const color = toneColor(b.time);
-    const leg = legs[legKey(a, b)];
+    const color = toneColor(b.time), leg = legs[legKey(a, b)];
     if (b.via === "metro") {
-      L.polyline([[a.lat, a.lng], [b.lat, b.lng]], { color, weight: 4, opacity: .9, dashArray: "1 10", lineCap: "round" })
-        .bindTooltip("Métro ligne 1", { sticky: true }).addTo(lineLayer);
+      L.polyline([[a.lat, a.lng], [b.lat, b.lng]], { color, weight: 4, opacity: .9, dashArray: "1 10", lineCap: "round" }).bindTooltip("Métro ligne 1", { sticky: true }).addTo(lineLayer);
     } else if (leg && leg.coords) {
       L.polyline(leg.coords, { color: "#fff", weight: 9, opacity: .9, lineJoin: "round" }).addTo(lineLayer);
-      L.polyline(leg.coords, { color, weight: 5, opacity: 1, lineJoin: "round", lineCap: "round" })
-        .bindTooltip(`${fmtMin(leg.duration)} à pied · ${fmtKm(leg.distance)}`, { sticky: true }).addTo(lineLayer);
+      L.polyline(leg.coords, { color, weight: 5, lineJoin: "round", lineCap: "round" }).bindTooltip(`${fmtMin(leg.duration)} à pied, ${fmtKm(leg.distance)}`, { sticky: true }).addTo(lineLayer);
     } else {
       L.polyline([[a.lat, a.lng], [b.lat, b.lng]], { color, weight: 3, opacity: .6, dashArray: "2 9" }).addTo(lineLayer);
     }
   });
   if (fit && located.length) map.fitBounds(L.latLngBounds(located.map(s => [s.lat, s.lng])), { padding: [40, 40] });
-  const n = located.length, total = steps.length;
-  const walked = steps.map((b, i) => i && b.via !== "metro" ? legs[legKey(steps[i - 1], b)] : null).filter(l => l && l.coords);
-  const km = walked.reduce((t, l) => t + l.distance, 0), min = walked.reduce((t, l) => t + l.duration, 0);
-  document.getElementById("map-badge").innerHTML = `<strong>${walked.length ? `${fmtKm(km)} à pied · ${fmtMin(min)}` : `${n} étapes sur le plan`}</strong>${total - n ? `${total - n} étape(s) à placer une fois l’adresse saisie` : "Toute la journée est placée"}`;
+  const walked = steps.map((b, i) => i && b.via !== "metro" && steps[i - 1].lat != null && b.lat != null ? legs[legKey(steps[i - 1], b)] : null).filter(l => l && l.coords);
+  const km = walked.reduce((t, l) => t + l.distance, 0), sec = walked.reduce((t, l) => t + l.duration, 0);
+  $("map-badge").innerHTML = walked.length ? `<strong>${fmtKm(km)} à pied</strong>${fmtMin(sec)} de marche sur la journée` : `<strong>${located.length} étapes sur le plan</strong>Calcul des trajets à pied…`;
 }
-
 function renderSide() {
   const steps = sorted();
-  document.getElementById("side-list").innerHTML = steps.map((s, i) => {
-    const prev = steps[i - 1], open = s.id === selectedId, tbd = !s.name;
+  $("side-list").innerHTML = steps.map((s, i) => {
+    const prev = steps[i - 1], open = s.id === selectedId;
     return `<li class="${tone(s.time)}">
       <button type="button" class="stop-btn" data-select="${s.id}" aria-current="${open}" aria-expanded="${open}">
         <span class="num">${i + 1}</span>
@@ -635,282 +1052,474 @@ function renderSide() {
         <span class="stop-time">${esc(s.time)}</span>
       </button>
       ${open ? `<div class="stop-detail">
-        ${s.addr ? `<p class="hint">${esc(s.addr)}</p>` : ""}
-        ${tbd ? `<p class="hint">Choisissez le restaurant dans l’onglet Timing pour le placer sur le plan.</p>
-                 <div class="actions"><a class="btn ta" href="${TA_LILLE_RESTOS}" target="_blank" rel="noopener">Idées TripAdvisor</a></div>` : `
+        ${s.addr && !s.plus ? `<p class="hint">${esc(s.addr)}</p>` : ""}
         <div class="actions">
           <a class="btn primary" href="${mapUrl(s)}" target="_blank" rel="noopener">Google Maps</a>
-          <a class="btn ta" href="${taUrl(s)}" target="_blank" rel="noopener">TripAdvisor</a>
+          ${s.id !== "parking" ? `<a class="btn ta" href="${taUrl(s)}" target="_blank" rel="noopener">TripAdvisor</a>` : ""}
         </div>
-        ${prev && prev.name ? `<p class="near-title">Depuis ${esc(prev.name)}${legText(prev, s)}</p>
+        ${prev ? `<p class="mini-title">Depuis ${esc(label(prev))}</p>
         <div class="actions">
           <a class="btn" href="${dirUrl(prev, s, "walking")}" target="_blank" rel="noopener">À pied</a>
           <a class="btn" href="${dirUrl(prev, s, "transit")}" target="_blank" rel="noopener">Métro / tram</a>
         </div>` : ""}
-        <p class="near-title">Commerces à proximité</p>
-        <div class="chips">${NEARBY.map(k => `<a class="chip" href="${nearUrl(k, s)}" target="_blank" rel="noopener">${k}</a>`).join("")}</div>`}
+        <p class="mini-title">Commerces à proximité</p>
+        <div class="chips">${["Boulangerie", "Pharmacie", "Distributeur", "Supérette", "Tabac", "Café"].map(k => `<a class="chip" href="${nearUrl(k, s)}" target="_blank" rel="noopener">${k}</a>`).join("")}</div>
       </div>` : ""}
     </li>`;
   }).join("");
 }
-
 function select(id, fly = true) {
   selectedId = selectedId === id && fly ? null : id;
   renderSide(); drawMap(false);
-  const s = state.steps.find(x => x.id === id);
-  if (map && s && s.lat != null && selectedId) {
-    if (fly) map.flyTo([s.lat, s.lng], 16, { duration: .8 });
-    markers[id]?.openPopup();
-  }
+  const s = state[day].steps.find(x => x.id === id);
+  if (map && s && s.lat != null && selectedId) { if (fly) map.flyTo([s.lat, s.lng], 16, { duration: .8 }); markers[id]?.openPopup(); }
   document.querySelector(`[data-select="${id}"]`)?.scrollIntoView({ block: "nearest", behavior: "smooth" });
 }
+$("side-list").addEventListener("click", e => { const b = e.target.closest("[data-select]"); if (b) select(b.dataset.select); });
 
-document.getElementById("side-list").addEventListener("click", e => {
-  const b = e.target.closest("[data-select]"); if (b) select(b.dataset.select);
-});
-
-
-/* ---------- Itinéraires piétons réels (OpenStreetMap, profil piéton) ---------- */
-let legs = {};
-try { legs = JSON.parse(localStorage.getItem(ROUTE_KEY)) || {}; } catch (e) {}
-function legKey(a, b) { return [a.lat, a.lng, b.lat, b.lng].map(v => (+v).toFixed(5)).join(","); }
-function fmtMin(sec) { const m = Math.max(1, Math.round(sec / 60)); return m < 60 ? `${m} min` : `${Math.floor(m / 60)} h ${String(m % 60).padStart(2, "0")}`; }
-function fmtKm(m) { return m < 1000 ? `${Math.round(m / 10) * 10} m` : `${(m / 1000).toFixed(1).replace(".", ",")} km`; }
-function legText(a, b) {
-  if (!a || a.lat == null || b.lat == null) return "";
-  if (b.via === "metro") return " · métro ligne 1";
-  const l = legs[legKey(a, b)];
-  return l && l.coords ? ` · ${fmtMin(l.duration)} à pied` : "";
-}
 let routing = false;
 async function computeLegs() {
   if (routing) return; routing = true;
-  const steps = sorted();
+  const steps = sorted("ven");
   for (let i = 1; i < steps.length; i++) {
     const a = steps[i - 1], b = steps[i];
     if (a.lat == null || b.lat == null || b.via === "metro") continue;
     const k = legKey(a, b);
     if (legs[k]) continue;
     try {
-      const url = `https://routing.openstreetmap.de/routed-foot/route/v1/foot/${a.lng},${a.lat};${b.lng},${b.lat}?overview=full&geometries=geojson`;
-      const r = await fetch(url);
-      const j = await r.json();
-      const route = j.routes && j.routes[0];
+      const r = await fetch(`https://routing.openstreetmap.de/routed-foot/route/v1/foot/${a.lng},${a.lat};${b.lng},${b.lat}?overview=full&geometries=geojson`);
+      const route = (await r.json()).routes?.[0];
       if (route) {
-        // Le serveur compte environ 5 km/h ; on garde sa durée
         legs[k] = { distance: route.distance, duration: route.duration, coords: route.geometry.coordinates.map(([x, y]) => [y, x]) };
         try { localStorage.setItem(ROUTE_KEY, JSON.stringify(legs)); } catch (e) {}
-        drawMap(false); renderSide();
+        if (tab === "itineraire") { drawMap(false); renderSide(); }
       }
     } catch (e) {}
   }
   routing = false;
 }
-
-/* Géolocalisation d'une adresse saisie (restaurants) */
 async function geocode(s) {
   if (!s.addr && !s.name) return;
   try {
-    const q = enc([s.addr || s.name, "Lille"].join(", "));
-    const r = await fetch(`https://nominatim.openstreetmap.org/search?format=json&limit=1&countrycodes=fr&q=${q}`, { headers: { "Accept-Language": "fr" } });
+    const r = await fetch(`https://nominatim.openstreetmap.org/search?format=json&limit=1&countrycodes=fr&q=${enc([s.addr || s.name, "Lille"].join(", "))}`);
     const [hit] = await r.json();
-    if (hit) { s.lat = +hit.lat; s.lng = +hit.lon; save(); drawMap(false); renderSide(); computeLegs(); }
+    if (hit) { s.lat = +hit.lat; s.lng = +hit.lon; save(); if (map) { drawMap(false); renderSide(); computeLegs(); } }
   } catch (e) {}
 }
 
-
-/* ---------- Onglet Resto ---------- */
-const RESTOS = [
-  { name: "Au Vieux de la Vieille", type: "Estaminet flamand", addr: "2 Rue des Vieux Murs, Vieux-Lille", rating: "4,5", reviews: "8 800", tone: "t-night",
-    sat: "11h45–15h · 18h45–minuit", sun: "11h45–15h · 18h45–minuit", open: { satM: 1, satS: 1, sunM: 1, sunS: 1 },
-    desc: "Poutres, vieilles photos et bric-à-brac sur plusieurs étages. Carbonade, welsh, poulet au maroilles.",
-    menu: "https://estaminetlille.fr/nos-estaminets/estaminet-au-vieux-de-la-vieille/", phone: "+33320138164" },
-  { name: "Estaminet La Ch’tite Brigitte", type: "Estaminet flamand", addr: "10 Rue des Bouchers, Vieux-Lille", rating: "4,7", reviews: "8 200", tone: "t-night",
-    sat: "11h45–22h30", sun: "11h45–22h30", open: { satM: 1, satS: 1, sunM: 1, sunS: 1 },
-    desc: "Décor décalé et cuisine flamande sans détour, frites à volonté. Réservation fortement conseillée.",
-    menu: "https://www.chtitebrigitte.com/", phone: "+33345168001" },
-  { name: "Le Bistrot de la Ch’tite Brigitte", type: "Bistrot du Nord", addr: "1 bis Rue Saint-Étienne, centre", rating: "4,6", reviews: "840", tone: "t-dusk",
-    sat: "11h30–23h30", sun: "11h30–23h30", open: { satM: 1, satS: 1, sunM: 1, sunS: 1 },
-    desc: "Grande maison sur trois étages, décor plein de caractère. Ouvert en continu, pratique pour un repas tardif.",
-    menu: "https://www.bistrotdelachtitebrigitte.com/menus-carte/#cat-313390", phone: "+33320296359" },
-  { name: "Les Marmites Lilloises", type: "Bistrot de copains", addr: "6 Rue de Pas, centre", rating: "4,7", reviews: "1 800", tone: "t-dusk",
-    sat: "11h45–22h30", sun: "11h45–22h", open: { satM: 1, satS: 1, sunM: 1, sunS: 1 },
-    desc: "Décor fantaisiste et ambiance conviviale, cuisine française de bistrot.",
-    menu: "https://www.marmiteslilloises.com/menus-carte/#menu-463039", phone: "+33320128530" },
-  { name: "Estaminet Les P’tiots", type: "Estaminet flamand", addr: "35 Rue de Gand, Vieux-Lille", rating: "4,6", reviews: "1 900", tone: "t-night",
-    sat: "11h45–14h30 · 19h–22h", sun: "11h45–14h30 · 19h–21h", open: { satM: 1, satS: 1, sunM: 1, sunS: 1 },
-    desc: "Petite adresse rue de Gand, assiette découverte de quatre spécialités du Nord. Le soir, arriver tôt.",
-    menu: "https://lesptiots.fr/le-menu/", phone: "+33320742268" },
-  { name: "Estaminet Chez Ronny", type: "Estaminet flamand", addr: "80 Rue de Gand, Vieux-Lille", rating: "4,7", reviews: "930", tone: "t-night",
-    sat: "12h–15h30 · 18h30–23h", sun: "12h–14h30", sunClosedEvening: true, open: { satM: 1, satS: 1, sunM: 1, sunS: 0 },
-    desc: "Adresse fréquentée par les Lillois, carte en français, grosses portions. Salles sur deux étages.",
-    menu: "https://www.chez-ronny-estaminet.fr/", phone: "+33320475394" },
-  { name: "Bistrot Franquette", type: "Bistrot & cocktails", addr: "16 Rue du Vert Bois, centre", rating: "4,8", reviews: "880", tone: "t-dusk",
-    sat: "11h–2h", sun: "Fermé", open: { satM: 1, satS: 1, sunM: 0, sunS: 0 },
-    desc: "Petite salle cosy, cuisine de saison et bons cocktails. Peu de tables, réserver.",
-    menu: "https://www.bistrot-franquette.fr/menus-carte/", phone: "+33645678456" },
-  { name: "Costaud", type: "Restaurant & bar", addr: "17 Pl. du Vieux Marché aux Chevaux, République", rating: "4,6", reviews: "540", tone: "t-day",
-    sat: "12h–1h", sun: "Fermé", open: { satM: 1, satS: 1, sunM: 0, sunS: 0 },
-    desc: "Votre adresse du vendredi midi. Cuisine maison soignée, à deux pas du Palais des Beaux-Arts.",
-    menu: "https://www.tripadvisor.fr/Restaurant_Review-g187178-d26616999-Reviews-Costaud-Lille_Nord_Hauts_de_France.html",
-    ta: "https://www.tripadvisor.fr/Restaurant_Review-g187178-d26616999-Reviews-Costaud-Lille_Nord_Hauts_de_France.html", phone: "+33610643436" }
-];
-
-function restoTile(r) {
-  const flags = Object.entries(r.open).filter(([, v]) => v).map(([k]) => k).join(" ");
-  const maps = "https://www.google.com/maps/search/?api=1&query=" + enc(r.name + ", " + r.addr + ", Lille");
-  const ta = r.ta || "https://www.tripadvisor.fr/Search?q=" + enc(r.name + " Lille");
-  return `<article class="tile ${r.tone}" data-open="${flags}">
-    <div class="tile-head">
-      <div class="thumb"><svg viewBox="0 0 48 48" aria-hidden="true">${r.type.startsWith("Estaminet") ? ICONS.diner : r.type.includes("cocktail") || r.type.includes("bar") ? ICONS.digeo : ICONS.midi}</svg></div>
-      <div><h3>${esc(r.name)}</h3><p class="where">${esc(r.type)} · ${esc(r.addr)}</p></div>
-    </div>
-    <div class="meta"><span class="badge star">★ ${r.rating} · ${r.reviews} avis</span><span class="badge">€€</span></div>
-    <dl class="hours">
-      <dt>Samedi</dt><dd>${esc(r.sat)}</dd>
-      <dt>Dimanche</dt><dd class="${r.sun === "Fermé" ? "closed" : ""}">${r.sun === "Fermé" ? "Fermé" : esc(r.sun) + (r.sunClosedEvening ? " (midi seulement)" : "")}</dd>
-    </dl>
-    <p class="desc">${esc(r.desc)}</p>
-    <div class="actions">
-      ${r.menu !== ta ? `<a class="btn primary" href="${r.menu}" target="_blank" rel="noopener">La carte</a>` : ""}
-      <a class="btn ta" href="${ta}" target="_blank" rel="noopener">TripAdvisor</a>
-      <a class="btn" href="${maps}" target="_blank" rel="noopener">Plan</a>
-      <a class="btn" href="tel:${r.phone}">Appeler</a>
-    </div>
-  </article>`;
+/* =========================================================
+   Bars à proximité
+   ========================================================= */
+let myPos = null, barRadius = 600, barType = "all", barSort = "dist";
+function fillFrom(reset) {
+  const sel = $("from-select"), current = reset ? null : sel.value;
+  const steps = sorted().filter(s => s.lat != null);
+  const opts = [];
+  if (myPos) opts.push(`<option value="me">Ma position</option>`);
+  opts.push(`<option value="base">Lille City Hotel</option>`);
+  if (steps.length) opts.push(`<optgroup label="${esc(DAYS[day].label)}">${steps.map(s => `<option value="${s.id}">${esc(s.time)}, ${esc(label(s))}</option>`).join("")}</optgroup>`);
+  sel.innerHTML = opts.join("");
+  // Par défaut : l'étape en cours le jour J, sinon le point de départ prévu pour ce jour
+  const n = nowMinutes(day);
+  const live = phase(day) === "jour" ? [...steps].reverse().find(s => minutes(s.time) <= n) : null;
+  sel.value = current && [...sel.options].some(o => o.value === current) ? current : (myPos ? "me" : (live?.id || DAYS[day].barsFrom));
 }
-function renderRestos() { document.getElementById("resto-list").innerHTML = RESTOS.map(restoTile).join(""); }
-document.getElementById("resto-filters").addEventListener("click", e => {
-  const b = e.target.closest("[data-f]"); if (!b) return;
-  document.querySelectorAll("#resto-filters .filter").forEach(x => x.setAttribute("aria-pressed", x === b));
-  document.querySelectorAll("#resto-list .tile").forEach(t => {
-    t.hidden = b.dataset.f !== "all" && !t.dataset.open.split(" ").includes(b.dataset.f);
-  });
+function origin() {
+  const v = $("from-select").value;
+  if (v === "me" && myPos) return { lat: myPos.lat, lng: myPos.lng, name: "Ma position" };
+  return state[day].steps.find(s => s.id === v) || { lat: 50.63350, lng: 3.06338, name: "Lille City Hotel", addr: "57 Rue de Béthune, Lille" };
+}
+function hoursText(b) {
+  const name = { ven: "Vendredi", sam: "Samedi", dim: "Dimanche" }[day];
+  if (b.onShow) return "Selon la programmation";
+  const h = b[day]; if (!h) return `Fermé ${name.toLowerCase()}`;
+  return `${name} ${hhmm(h[0])}–${hhmm(h[1])}`;
+}
+function renderBars() {
+  const o = origin();
+  const nowM = (() => { const n = new Date(); const v = n.getHours() * 60 + n.getMinutes(); return n.getHours() < 6 ? v + 1440 : v; })();
+  let list = BARS.map(b => ({ ...b, d: meters(o, b) }))
+    .filter(b => b.d <= barRadius && (barType === "all" || b.type === barType))
+    .filter(b => b.onShow || b[day]);
+  if (barSort === "open") list = list.filter(b => b[day] && nowM >= b[day][0] && nowM < b[day][1]);
+  list.sort(barSort === "note" ? (a, b) => (b.rating - a.rating) || (b.reviews - a.reviews) : (a, b) => a.d - b.d);
+  if (!list.length) {
+    $("bar-list").innerHTML = `<div class="empty"><h3>Aucun bar avec ces critères</h3><p>Élargissez la distance, changez de type ou choisissez un autre point de départ.</p></div>`;
+    return;
+  }
+  const from = o.name === "Ma position" ? `${o.lat},${o.lng}` : place(o);
+  $("bar-list").innerHTML = list.map(b => `<article class="tile ${BAR_TONE[b.type]}">
+      <div class="tile-head">
+        <div class="thumb"><svg viewBox="0 0 48 48" aria-hidden="true">${ICONS[BAR_ICON[b.type]]}</svg></div>
+        <div><h3>${esc(b.name)}</h3><p class="where">${esc(b.label)}, ${esc(b.addr)}</p></div>
+      </div>
+      <div class="meta">
+        <span class="badge dist">${fmtKm(b.d)}, ${walkMin(b.d)} min à pied</span>
+        <span class="badge tone">${hoursText(b)}</span>
+        ${b.rating ? `<span class="badge star">★ ${String(b.rating).replace(".", ",")} · ${b.reviews.toLocaleString("fr-FR")} avis</span>` : ""}
+      </div>
+      ${b.star ? `<span class="booked" style="margin:0">★ ${esc(b.star)}</span>` : ""}
+      <p class="desc">${esc(b.desc)}</p>
+      <div class="actions">
+        <a class="btn ta" href="https://www.tripadvisor.fr/Search?q=${enc(b.name + " Lille")}" target="_blank" rel="noopener">TripAdvisor</a>
+        <a class="btn primary" href="https://www.google.com/maps/dir/?api=1&origin=${enc(from)}&destination=${enc(b.name + ", " + b.addr + ", Lille")}&travelmode=walking" target="_blank" rel="noopener">Y aller à pied</a>
+      </div>
+    </article>`).join("");
+}
+$("from-select").addEventListener("change", renderBars);
+$("bar-sort").addEventListener("click", e => {
+  const b = e.target.closest("[data-s]"); if (!b) return;
+  barSort = b.dataset.s;
+  $("bar-sort").querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b));
+  renderBars();
+});
+$("radius").addEventListener("click", e => {
+  const b = e.target.closest("[data-r]"); if (!b) return;
+  barRadius = +b.dataset.r;
+  $("radius").querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b));
+  renderBars();
+});
+$("bar-types").addEventListener("click", e => {
+  const b = e.target.closest("[data-t]"); if (!b) return;
+  barType = b.dataset.t;
+  $("bar-types").querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b));
+  renderBars();
+});
+$("locate").addEventListener("click", () => {
+  const msg = $("geo-msg");
+  if (!navigator.geolocation) { msg.textContent = "La localisation n’est pas disponible sur cet appareil."; return; }
+  msg.textContent = "Recherche de votre position…";
+  navigator.geolocation.getCurrentPosition(p => {
+    myPos = { lat: p.coords.latitude, lng: p.coords.longitude };
+    msg.textContent = "";
+    fillFrom(true); renderBars();
+  }, err => {
+    msg.textContent = err.code === 1
+      ? "Localisation refusée. Autorisez-la dans les réglages du navigateur, ou choisissez une étape dans la liste."
+      : "Position introuvable pour le moment. Choisissez une étape dans la liste.";
+  }, { enableHighAccuracy: true, timeout: 10000, maximumAge: 60000 });
 });
 
-/* ---------- Onglet Activités ---------- */
-const ACT_ICONS = {
-  biere: ICONS.apero,
-  musee: '<path d="M6 18L24 7l18 11M9 18v18M17 18v18M31 18v18M39 18v18M5 40h38"/>',
-  noel: '<path d="M24 5l9 13h-5l8 11h-6l7 10H11l7-10h-6l8-11h-5z"/><path d="M24 39v4"/>',
-  roue: '<circle cx="24" cy="21" r="14"/><circle cx="24" cy="21" r="2"/><path d="M24 7v28M10 21h28M14 11l20 20M34 11L14 31M17 43l7-20 7 20"/>',
-  beffroi: '<path d="M18 43V18l6-12 6 12v25M14 43h20M21 24h6M21 32h6"/><circle cx="24" cy="15" r="2"/>',
-  marche: '<path d="M7 18l4-10h26l4 10M7 18h34v4a5 5 0 0 1-10 0 5 5 0 0 1-7 0 5 5 0 0 1-7 0 5 5 0 0 1-10 0zM10 26v15h28V26"/>',
-  livre: '<path d="M24 12c-5-4-12-4-17-2v28c5-2 12-2 17 2 5-4 12-4 17-2V10c-5-2-12-2-17 2zM24 12v28"/>',
-  villa: '<path d="M6 40h36M10 40V22h16v18M26 30h12v10M10 22l8-8h18v16M30 18h4"/>',
-  piscine: '<path d="M6 30c3 0 3 2 6 2s3-2 6-2 3 2 6 2 3-2 6-2 3 2 6 2 3-2 6-2M6 38c3 0 3 2 6 2s3-2 6-2 3 2 6 2 3-2 6-2 3 2 6 2 3-2 6-2M16 26V10a4 4 0 0 1 8 0M32 26V10a4 4 0 0 0-8 0M16 16h16M16 22h16"/>',
-  gare: '<rect x="8" y="12" width="32" height="24" rx="3"/><path d="M8 20h32M16 36l-3 6M32 36l3 6M15 28h.01M33 28h.01M20 6h8"/>'
-};
-const ACTIVITIES = [
-  { icon: "musee", tone: "t-dusk", name: "Palais des Beaux-Arts", where: "Place de la République · métro République Beaux-Arts",
-    when: "Sam. et dim. 10h–18h", price: "À partir de 7 €",
-    desc: "L’un des plus grands musées de France. Jusqu’au 22 mars 2027, l’exposition « Voyage à l’anglaise » réunit Turner et les artistes du Grand Tour, en partenariat avec la Tate Britain. Visite guidée des chefs-d’œuvre les samedis et dimanches à 15h.",
-    link: "https://pba.lille.fr/" },
-  { icon: "biere", tone: "t-dusk", name: "Visite de la brasserie Célestin", where: "Micro-brasserie du Vieux-Lille", mapQuery: "Célestin micro-brasserie Vieux-Lille",
-    when: "1 h · créneaux à réserver", price: "À partir de 16 €",
-    desc: "Visite guidée de la micro-brasserie et de ses 285 ans d’histoire, puis dégustation de 3 bières artisanales. Groupes de 16 maximum, en français ou en anglais. Annulation gratuite jusqu’à 24 h avant.",
-    link: "https://www.tripadvisor.fr/AttractionProductReview-g187178-d34686461-Historic_brewery_visit_beer_tastings_in_Lille-Lille_Nord_Hauts_de_France.html", linkLabel: "Réserver" },
-  { icon: "noel", tone: "t-night", name: "Marché de Noël", where: "Place Rihour · métro Rihour",
-    when: "Sam. jusqu’à 22h · dim. 11h–20h30", price: "Gratuit",
-    desc: "Environ 90 chalets jusqu’au 30 décembre : vin chaud, gaufres, artisanat. À faire à la tombée de la nuit, quand tout s’illumine." },
-  { icon: "roue", tone: "t-night", name: "Grande Roue", where: "Grand-Place · à deux pas du marché de Noël",
-    when: "Week-end 10h–minuit", price: "Environ 7 €",
-    desc: "50 mètres de haut, vue sur la Grand-Place, la Vieille Bourse et les toits illuminés. Plus magique de nuit." },
-  { icon: "beffroi", tone: "t-day", name: "Beffroi de l’Hôtel de Ville", where: "Place Augustin Laurent · métro Mairie de Lille",
-    when: "Horaires à vérifier, réservation conseillée", price: "Payant",
-    desc: "104 mètres, classé à l’Unesco. Un peu plus de 400 marches, puis une vue à 360° sur toute la métropole." },
-  { icon: "marche", tone: "t-day", name: "Marché de Wazemmes", where: "Place de la Nouvelle Aventure · métro Wazemmes ou Gambetta",
-    when: "Dimanche 7h–14h", price: "Gratuit",
-    desc: "Le Lille populaire et vivant, l’un des plus grands marchés d’Europe. Le dimanche, avec brocante et épices en plus. Idéal pour un brunch sur le pouce." },
-  { icon: "livre", tone: "t-day", name: "Vieille Bourse", where: "Grand-Place",
-    when: "Du mardi au dimanche", price: "Gratuit",
-    desc: "Joyau de la Renaissance flamande. Dans sa cour, bouquinistes et joueurs d’échecs : parfait pour une pause entre deux visites." },
-  { icon: "gare", tone: "t-dusk", name: "Gare Saint-Sauveur", where: "Boulevard Jean-Baptiste Lebas · près de l’Hôtel de Ville",
-    when: "Selon la programmation", price: "Souvent gratuit",
-    desc: "Ancienne gare de marchandises devenue lieu culturel : expositions, cinéma, bar-brasserie. Bonne option pour un verre décontracté." },
-  { icon: "piscine", tone: "t-dusk", name: "La Piscine, musée d’art et d’industrie", where: "Roubaix · métro ligne 2",
-    when: "Horaires à vérifier", price: "Payant",
-    desc: "Un musée installé dans une piscine Art déco, avec le grand bassin conservé au milieu des sculptures. Spectaculaire, à 30 minutes de métro." },
-  { icon: "villa", tone: "t-day", name: "Villa Cavrois", where: "Croix · près de Roubaix",
-    when: "Mar.–dim. 10h–18h", price: "11 €",
-    desc: "Villa moderniste des années 1930 signée Mallet-Stevens, entièrement restaurée. Pour les amateurs de design et d’architecture." }
+
+/* Brunchs du dimanche. resa : "oui", "non" ou "?" (non vérifié) */
+const BRUNCHS = [
+  /* ---------- Cafés ---------- */
+  { k: "cafe", name: "La Wilderie", addr: "2 Rue Saint-Étienne", lat: 50.63747, lng: 3.06181, hours: "11h–19h", rating: 4.8, reviews: 2313, resa: "oui", resaNote: "Réservation sur leur site, conseillée",
+    desc: "Café-boutique rempli de plantes, très chaleureux. Commande depuis le téléphone, tartines généreuses, banana bread et chai latte réputés." },
+  { k: "cafe", name: "Paddo Café", addr: "19 Rue du Cirque, Vieux-Lille", lat: 50.63955, lng: 3.06187, hours: "8h–17h", rating: 4.6, reviews: 1293, resa: "oui", resaNote: "Réservation conseillée, petite salle",
+    desc: "Brunch à l’australienne face à la cathédrale de la Treille : brioches œuf-halloumi, pancakes ricotta, très bon café." },
+  { k: "cafe", name: "SÔMA", addr: "37 Rue Basse, Vieux-Lille", lat: 50.63875, lng: 3.06170, hours: "9h–19h", rating: 4.8, reviews: 183, resa: "?", resaNote: "Pas d’information sur la réservation",
+    desc: "Adresse cosy et très bien notée : brioches maison à l’avocat et à l’œuf, cookies chocolat et pistache, accueil aux petits soins." },
+  { k: "cafe", name: "Calico Café", addr: "25 Boulevard Carnot", lat: 50.63865, lng: 3.06536, hours: "8h–17h", rating: 4.8, reviews: 298, resa: "?", resaNote: "Pas d’information sur la réservation",
+    desc: "Petit café près de la Grand’Place : œufs à la turque, granola maison, thés et cafés originaux comme le London Fog." },
+  { k: "cafe", name: "Café Joyeux", addr: "34 Rue Pierre Mauroy", lat: 50.63645, lng: 3.06535, hours: "9h30–18h", rating: 4.9, reviews: 722, resa: "?", resaNote: "Pas d’information sur la réservation",
+    desc: "Café solidaire où travaillent des personnes en situation de handicap mental ou cognitif. Ambiance lumineuse, petit-déjeuner simple et bon, à deux pas de la Grand’Place. La meilleure note de la liste." },
+  { k: "cafe", name: "Banana Drama", addr: "20 Rue de l’Hôpital Militaire", lat: 50.63356, lng: 3.06203, hours: "10h–18h30", rating: 4.6, reviews: 365, resa: "?", resaNote: "Pas d’information sur la réservation",
+    desc: "Le grand frère de Sweet Flamingo : piles de pancakes aux fruits frais et chantilly, y compris sans gluten. À 2 minutes de l’hôtel." },
+  { k: "cafe", name: "Farfelu Café", addr: "14 Rue de l’Hôpital Militaire", lat: 50.63339, lng: 3.06220, hours: "10h–18h", rating: 4.7, reviews: 248, resa: "?", resaNote: "Petite entrée, grande salle au fond",
+    desc: "Déco colorée et dépareillée, brunch fait maison avec options vegan ou sans lactose, cafés gourmands et originaux. Juste à côté de l’hôtel." },
+  { k: "cafe", name: "Bloom Café", addr: "10 Place Maurice Schumann", lat: 50.63740, lng: 3.05791, hours: "10h30–18h", rating: 4.6, reviews: 770, resa: "oui", resaNote: "Brunch du week-end à réserver à l’avance",
+    desc: "Café chaleureux et boisé, parmi les meilleurs cafés de Lille selon ses habitués. Pâtisseries créatives (roulé à la cannelle, cheesecake), brunch le week-end sur réservation." },
+  { k: "cafe", name: "My Fluffy", addr: "56 bis Rue de Béthune", lat: 50.63332, lng: 3.06260, hours: "10h–20h", rating: 4.4, reviews: 2690, resa: "?", resaNote: "Attente parfois longue pour les pancakes",
+    desc: "Pancakes japonais soufflés et toasts coréens, déco ludique. Juste en face de l’hôtel. Les pancakes demandent du temps : certains ont attendu plus d’une heure." },
+  { k: "cafe", name: "Emilie and the Cool Kids", addr: "6 Rue Jean Roisin", lat: 50.63640, lng: 3.06217, hours: "10h–15h", rating: 4.6, reviews: 865, resa: "oui", resaNote: "Réservation conseillée le week-end",
+    desc: "Bagels, smoothies et pâtisseries, avec des options végétales, dans une petite salle à l’étage près de la Grand’Place." },
+  { k: "cafe", name: "We Are Ara", addr: "14 Rue Pierre Mauroy", lat: 50.63680, lng: 3.06499, hours: "9h–18h", rating: 4.4, reviews: 1895, resa: "?", resaNote: "Grande salle et terrasse",
+    desc: "Une des adresses les plus citées : salle colorée et plantes, brunchs servis toute la journée, carrot cake réputé. Quelques avis trouvent les portions petites." },
+  { k: "cafe", name: "Mamatte Rihour", addr: "35 Place Rihour", lat: 50.63555, lng: 3.06333, hours: "7h–20h", rating: 4.5, reviews: 4824, resa: "non", resaNote: "Commande aux bornes ou au QR code, sans réservation",
+    desc: "Boulangerie-café sur deux étages, face au marché de Noël. Le dimanche, brunch à volonté : viennoiseries, pancakes, buns, avocado toast. Pratique et rapide, moins intime." },
+  { k: "cafe", name: "Latte Brunch", addr: "81 Rue de la Barre", lat: 50.63836, lng: 3.05418, hours: "9h–18h, brunch jusqu’à 14h", rating: 4.6, reviews: 261, resa: "?", resaNote: "Le brunch s’arrête à 14h",
+    desc: "Nouvelle adresse du bas du Vieux-Lille : bun au saumon et pancakes salués par les clients." },
+  { k: "cafe", name: "Tamper! Coffee & Lunch", addr: "10 Rue des Vieux Murs, Vieux-Lille", lat: 50.64084, lng: 3.06123, hours: "9h–17h", rating: 4.5, reviews: 835, resa: "?", resaNote: "Petit, éviter les grands groupes", ta: "https://www.tripadvisor.fr/Restaurant_Review-g187178-d7099477-Reviews-Tamper_Espresso_Bar-Lille_Nord_Hauts_de_France.html",
+    desc: "Café de spécialité sur une jolie rue pavée, à côté de La Capsule. Brunch réputé (l’« Eggs Slut » aux oignons croustillants), très bon matcha." },
+  { k: "cafe", name: "Cœur Grenadine", addr: "12 Rue Pétérinck, Vieux-Lille", lat: 50.64118, lng: 3.06162, hours: "9h30–17h30", rating: 4.8, reviews: 342, resa: "?", resaNote: "Souvent plein en décembre",
+    desc: "Salon de thé fait avec amour : grand choix de thés bio, quiches, tartes épinards-chèvre, millionaire shortbread. Allergènes bien indiqués." },
+  { k: "cafe", name: "Elizabeth’s", addr: "69 Rue Basse, Vieux-Lille", lat: 50.63861, lng: 3.06024, hours: "11h–17h30", rating: 4.5, reviews: 1867, resa: "non", resaNote: "File d’attente fréquente, jusqu’à une heure",
+    desc: "Salon de thé à l’anglaise, célèbre pour ses gâteaux (banoffee, carrot cake). Plats salés au brunch. Venir à l’ouverture." },
+  { k: "cafe", name: "Maison Avocado", addr: "29 Boulevard Carnot", lat: 50.63867, lng: 3.06539, hours: "10h–16h", rating: 4.5, reviews: 1130, resa: "?", resaNote: "Commande en ligne sur place",
+    desc: "Brunch autour de l’avocat, assiettes très soignées. Avis partagés sur le café et sur certains plats servis tièdes." },
+  { k: "cafe", name: "Sweet Flamingo", addr: "24 Rue Nicolas Leblanc", lat: 50.62952, lng: 3.06120, hours: "10h30–18h30", rating: 4.7, reviews: 1033, resa: "oui", resaNote: "Réservation demandée (créneaux 11h, 11h30, 14h, 14h30)", ta: "https://www.tripadvisor.fr/Restaurant_Review-g187178-d9610079-Reviews-Sweet_Flamingo-Lille_Nord_Hauts_de_France.html",
+    desc: "Comptoir de gâteaux maison et pancakes réputés, près du Palais des Beaux-Arts : pratique avant ou après la visite gratuite." },
+  { k: "cafe", name: "Wood Food & Coffee", addr: "19 Place Philippe Lebon", lat: 50.62752, lng: 3.06224, hours: "10h–17h", rating: 4.8, reviews: 418, resa: "non", resaNote: "Attente fréquente le week-end",
+    desc: "Portions énormes et accueil adoré : œufs bacon, French toast, toasts saumon. On fait parfois patienter avec une gourmandise offerte." },
+  { k: "cafe", name: "Tu Brilles", addr: "246 Rue Léon Gambetta, Wazemmes", lat: 50.62851, lng: 3.05187, hours: "10h–18h", rating: 4.6, reviews: 755, resa: "non", resaNote: "File de 10 à 15 min le dimanche",
+    desc: "Pancakes, gaufres au poulet croustillant et œufs Bénédicte. Parfait pour enchaîner avec le marché de Wazemmes." },
+
+  { k: "cafe", name: "Kiff-Kiff", addr: "213 Rue Léon Gambetta, Wazemmes", lat: 50.62884, lng: 3.05330, hours: "Horaires du dimanche à vérifier", rating: 4.7, reviews: 361, resa: "?", resaNote: "Horaires introuvables : appeler ou vérifier avant",
+    desc: "Café-cantine aux saveurs orientales : bricks maison (celle au bœuf est adorée, version vegan aussi), frites généreuses, bon café. À côté de Tu Brilles et du marché de Wazemmes." },
+
+  { k: "cafe", name: "Oxalis & Bergamote", addr: "44 Rue d’Angleterre, Vieux-Lille", lat: 50.64084, lng: 3.05903, hours: "10h30–12h30", rating: 4.9, reviews: 347, resa: "oui", resaNote: "Réservation fortement recommandée", special: "Ce dimanche : brunch du premier dimanche du mois",
+    desc: "Pâtisserie artisanale qui ne fait son brunch que le premier dimanche du mois : c’est ce dimanche. Brioches à la cannelle servies tièdes, cardamom buns, fondant au chocolat, excellent matcha. Pas de café classique." },
+  { k: "cafe", name: "Wally’s Coffee", addr: "35 Rue d’Isly, Wazemmes", lat: 50.62420, lng: 3.03837, hours: "Horaires du dimanche à vérifier", rating: 4.5, reviews: 2443, resa: "?", resaNote: "Nouvelle adresse annoncée au 133 rue du Molinel : vérifier laquelle est ouverte",
+    desc: "Brunch culte installé dans une ancienne usine, auquel on accède en traversant une friperie. Toasts œufs-bacon, pancakes au saumon fumé, « crazy shakes » surmontés de carrot cake. Loin à pied (environ 25 min)." },
+
+  { k: "cafe", name: "Pae Pae", addr: "237 Allée Clémentine Deman, Euratechnologies", lat: 50.63439, lng: 3.02261, hours: "Ouvert le 1er dimanche du mois", rating: 4.9, reviews: 188, resa: "oui", resaNote: "Mieux vaut réserver ; horaires du dimanche à confirmer", special: "Ouvert ce dimanche (1er dimanche du mois)",
+    desc: "Café d’inspiration néo-zélandaise, très bien noté, grande carte de cafés de spécialité et plats fusion. Habituellement fermé le dimanche, sauf le premier du mois. Loin à pied (environ 40 min) : plutôt en métro." },
+
+  /* ---------- Restos ---------- */
+  { k: "resto", name: "La Canopée", addr: "286 Rue Solférino", lat: 50.62576, lng: 3.06480, hours: "Brunch 11h–15h", rating: 4.7, reviews: 2757, price: "Buffet à volonté, 30 €", resa: "oui", resaNote: "Réservation conseillée, quelques tables gardées sans réservation", link: "https://lacanopeelille.fr/brunch",
+    desc: "Buffet à volonté qui change avec les saisons : salades, tapas, œufs brouillés, bacon et boissons comprises. Concerts de jazz le dimanche." },
+  { k: "resto", name: "Green House", addr: "2 Rue Faidherbe, face à l’Opéra", lat: 50.63700, lng: 3.06534, hours: "Brunch DJ 11h–15h", rating: 4.6, reviews: 1308, resa: "?", resaNote: "À confirmer par téléphone", phone: "+33757976933", special: "Ce dimanche : brunch avec DJ set",
+    desc: "Le brunch avec DJ n’a lieu que le premier dimanche du mois : c’est ce dimanche. Vue sur l’Opéra et la Vieille Bourse." },
+  { k: "resto", name: "Mama Restaurant (Mama Shelter)", addr: "97 Place Saint-Hubert", lat: 50.63852, lng: 3.07161, hours: "11h30–15h30", rating: 4.5, reviews: 2135, resa: "oui", resaNote: "Réserver, souvent complet le week-end", ta: "https://www.tripadvisor.fr/Restaurant_Review-g187178-d18380481-Reviews-Mama_Restaurant_Lille-Lille_Nord_Hauts_de_France.html",
+    desc: "L’adresse festive de l’hôtel Mama Shelter, près de la gare Lille-Flandres. Brunch du dimanche à volonté, plats chauds et froids, desserts, avec babyfoot et jeux d’arcade." },
+  { k: "resto", name: "Café Peacock", addr: "14 Place Rihour", lat: 50.63619, lng: 3.06313, hours: "9h–minuit", rating: 4.3, reviews: 1316, resa: "?", resaNote: "Grande salle sur la place",
+    desc: "Bistrot revisité face au marché de Noël, portions très copieuses. Leur welsh façon « lasagne » fait parler de lui. Plus brasserie que brunch." },
+  { k: "resto", name: "Ô Cercle", addr: "79 Rue Jacquemars Giélée", lat: 50.63405, lng: 3.05470, hours: "10h–16h", rating: 4.8, reviews: 742, resa: "oui", resaNote: "Réservation conseillée, souvent complet",
+    desc: "Restaurant de cuisine française moderne avec jardin, service aux petits soins. Planche de dégustation, burger et frites maison très appréciés." },
+  { k: "resto", name: "Le Paradis du Fruit", addr: "73 Rue de Béthune", lat: 50.63316, lng: 3.06292, hours: "9h–22h", rating: 4.7, reviews: 1451, resa: "?", resaNote: "Grande salle, service continu",
+    desc: "Chaîne fraîche et colorée : brunch, salades, desserts et jus. Valeur sûre en face de l’hôtel, sans surprise." },
+  { k: "resto", name: "Quartier Général", addr: "14 Rue d’Amiens", lat: 50.63379, lng: 3.06404, hours: "Brunch 11h–15h", rating: 4.5, reviews: 106, resa: "?", resaNote: "Commande au téléphone depuis la table",
+    desc: "Food court à côté de l’hôtel : plusieurs comptoirs (libanais, italien, bagels) et un brunch du dimanche bien noté. Pratique quand chacun veut autre chose." },
+  { k: "resto", name: "Les Fils à Maman", addr: "41 Rue de Gand, Vieux-Lille", lat: 50.64260, lng: 3.06643, hours: "12h–14h", rating: 4.5, reviews: 5806, resa: "oui", resaNote: "Réservation conseillée", ta: "https://www.tripadvisor.fr/Restaurant_Review-g187178-d10006020-Reviews-Les_Fils_a_Maman_Lille-Lille_Nord_Hauts_de_France.html",
+    desc: "Cuisine régressive des années 90 (cordon bleu revisité, café gourmand aux barres chocolatées) dans une déco nostalgique. Premier du classement brunch TripAdvisor. Service le midi seulement." },
+  { k: "resto", name: "Bacio Divino", addr: "107 Rue Saint-André", lat: 50.64564, lng: 3.05601, hours: "Brunch 11h–15h", rating: 4.6, reviews: 1367, price: "Formule à volonté, 30 €", resa: "oui", resaNote: "Réservation obligatoire sur Zenchef, avec empreinte bancaire", ta: "https://www.tripadvisor.fr/Restaurant_Review-g187178-d3741320-Reviews-Bacio_Divino-Lille_Nord_Hauts_de_France.html",
+    desc: "Italien rénové, ambiance plus chic : le dimanche midi, formule à volonté du petit-déjeuner aux desserts, avec plats à la truffe, fromages, boisson chaude et jus compris." },
+  { k: "resto", name: "La Clairière", addr: "75 Boulevard de la Liberté", lat: 50.63449, lng: 3.05734, hours: "Brunch 11h–15h", rating: 4.7, reviews: 1229, resa: "oui", resaNote: "Réservation conseillée, vite plein", ta: "https://www.tripadvisor.fr/Restaurant_Review-g187178-d13168349-Reviews-La_Clairiere-Lille_Nord_Hauts_de_France.html",
+    desc: "Brunch végétarien et vegan, carte qui change chaque semaine. Le restaurant accueille des chiens et chats à adopter : les chiens de la maison vous reçoivent." },
+  { k: "resto", name: "La Luck", addr: "1 bis Rue Princesse, Vieux-Lille", lat: 50.64620, lng: 3.05978, hours: "11h–23h", rating: 4.6, reviews: 6318, resa: "oui", resaNote: "Réservation vivement conseillée pour le brunch du week-end",
+    desc: "Bar-restaurant à jeux de société (5 € pour jouer à volonté), les serveurs expliquent les règles. Brunch réputé, French toast mémorable. Parfait à quatre pour prolonger le dimanche." },
+  { k: "resto", name: "Tigermilk", addr: "4 Place Louise de Bettignies, Vieux-Lille", lat: 50.64046, lng: 3.06460, hours: "Brunch 11h–14h30", rating: 4.8, reviews: 9122, resa: "oui", resaNote: "Réservation conseillée, avec frais en cas d’annulation tardive",
+    desc: "Cuisine latino très animée : ceviche, guacamole, quesadillas, mole, et des cocktails comme la margarita à l’hibiscus. Plus de 9 000 avis, l’une des tables les plus populaires de Lille." },
+  { k: "resto", name: "L’Arrière Pays", addr: "47 Rue Basse, Vieux-Lille", lat: 50.63873, lng: 3.06119, hours: "12h–22h", rating: 4.5, reviews: 6016, resa: "?", resaNote: "Accueille souvent sans réservation, à confirmer",
+    desc: "Grande maison chaleureuse et coworking en semaine : tartines, burgers, bières IPA locales et banoffee pie réputé. Service continu, pratique pour un brunch tardif." },
+  { k: "resto", name: "Posto", addr: "16 bis Place du Lion d’Or, Vieux-Lille", lat: 50.64013, lng: 3.06507, hours: "12h–15h", rating: 4.5, reviews: 1773, resa: "?", resaNote: "Pas d’information sur la réservation",
+    desc: "Italien coloré et cosy : sandwichs énormes, burrata à la pistache, tartare italien, chocolat chaud praliné. Esprit tapas et cocktails, musique douce." },
+  { k: "resto", name: "Mother", addr: "29 Boulevard Jean-Baptiste Lebas", lat: 50.62489, lng: 3.06997, hours: "11h30–minuit", rating: 3.9, reviews: 3080, resa: "?", resaNote: "Grande salle, souvent bondée",
+    desc: "Bar-restaurant à l’américaine en face du parc Lebas : burgers copieux, cheesecake, ambiance animée. Avis plus partagés que les autres (frites, attente), mais bon plan pour un brunch tardif." },
+  { k: "resto", name: "Café Central by Escapad", addr: "Westfield Euralille, 2e étage", lat: 50.63709, lng: 3.07257, hours: "10h30–14h30", rating: 4.8, reviews: 277, resa: "?", resaNote: "Pas d’information sur la réservation",
+    desc: "Dans le centre commercial Euralille, près des gares : pratique si vous repartez en train ou récupérez la voiture par le métro." }
 ];
+let brunchFilter = "all", brunchKind = "all";
+const HOTEL_POS = { lat: 50.63350, lng: 3.06338 };
+function brunchTa(b) { return b.ta || "https://www.tripadvisor.fr/Search?q=" + enc(b.name + " Lille"); }
+function brunchWalk(b) {
+  const from = myPos ? `${myPos.lat},${myPos.lng}` : enc("Lille City Hotel, 57 Rue de Béthune, Lille");
+  return `https://www.google.com/maps/dir/?api=1&origin=${from}&destination=${enc(b.name + ", " + b.addr + ", Lille")}&travelmode=walking`;
+}
+function renderBrunch() {
+  $("brunch-from").textContent = myPos ? "Lille City Hotel et votre position" : "Lille City Hotel";
+  $("brunch-locate").textContent = myPos ? "Actualiser ma position" : "Ajouter ma position";
+  const ref = myPos || HOTEL_POS;
+  let list = BRUNCHS.map(b => ({ ...b, dh: meters(HOTEL_POS, b), dm: myPos ? meters(myPos, b) : null }));
+  if (brunchKind !== "all") list = list.filter(b => b.k === brunchKind);
+  if (brunchFilter === "resa") list = list.filter(b => b.resa === "oui");
+  if (brunchFilter === "near") list = list.filter(b => walkMin(myPos ? b.dm : b.dh) <= 10);
+  list.sort(brunchFilter === "note" ? (a, b) => (b.rating - a.rating) || (b.reviews - a.reviews) : (a, b) => meters(ref, a) - meters(ref, b));
+  const resaBadge = b => b.resa === "oui" ? `<span class="badge ok">✓ Réservable</span>`
+    : b.resa === "non" ? `<span class="badge warn">Sans réservation</span>` : `<span class="badge">Réservation à vérifier</span>`;
+  $("brunch-list").innerHTML = list.length ? list.map(b => `<article class="tile k-${b.k}">
+      <div class="tile-head">
+        <div class="thumb"><svg viewBox="0 0 48 48" aria-hidden="true">${b.k === "cafe" ? ICONS.gaufre : ICONS.couverts}</svg></div>
+        <div><h3>${esc(b.name)}</h3><p class="where">${b.k === "cafe" ? "Café" : "Resto"}, ${esc(b.addr)}</p></div>
+      </div>
+      <div class="meta">
+        <span class="badge dist">${walkMin(b.dh)} min de l’hôtel</span>
+        ${b.dm != null ? `<span class="badge dist">${fmtKm(b.dm)}, ${walkMin(b.dm)} min de vous</span>` : ""}
+        <span class="badge star">★ ${String(b.rating).replace(".", ",")} · ${b.reviews.toLocaleString("fr-FR")} avis</span>
+      </div>
+      <div class="meta">${resaBadge(b)}<span class="badge tone">Dimanche ${esc(b.hours)}</span>${b.price ? `<span class="badge">${esc(b.price)}</span>` : ""}</div>
+      ${b.special ? `<span class="booked" style="margin:0">★ ${esc(b.special)}</span>` : ""}
+      <p class="desc">${esc(b.desc)}</p>
+      <p class="hint" style="margin:0">${esc(b.resaNote)}</p>
+      <div class="actions">
+        ${b.link ? `<a class="btn primary" href="${b.link}" target="_blank" rel="noopener">Réserver</a>` : ""}
+        ${b.phone ? `<a class="btn primary" href="tel:${b.phone}">Appeler</a>` : ""}
+        <a class="btn ta" href="${brunchTa(b)}" target="_blank" rel="noopener">TripAdvisor</a>
+        <a class="btn" href="${brunchWalk(b)}" target="_blank" rel="noopener">Itinéraire à pied</a>
+        <button type="button" class="btn" data-onmap="${esc(b.name)}">Sur la carte</button>
+      </div>
+    </article>`).join("") : `<div class="empty"><h3>Aucune adresse avec ces filtres</h3><p>Choisissez « Tout » et « Toutes » pour revoir la liste complète.</p></div>`;
+}
+$("brunch-kind").addEventListener("click", e => {
+  const b = e.target.closest("[data-k]"); if (!b) return;
+  brunchKind = b.dataset.k;
+  $("brunch-kind").querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b));
+  renderBrunch();
+});
+$("brunch-list").addEventListener("click", e => {
+  const b = e.target.closest("[data-onmap]"); if (!b) return;
+  go("dim", "carte");
+  setTimeout(() => focusBrunch(b.dataset.onmap), 250);
+});
+
+/* ---------- Carte des brunchs ---------- */
+let bmap, bLayer, meMarker, bSel = null, watchId = null;
+const bMarkers = {};
+function kColor(k) { return getComputedStyle(document.body.querySelector(".k-" + k) || document.documentElement).getPropertyValue("--tone").trim() || (k === "cafe" ? "#0090B5" : "#DB1170"); }
+function initBrunchMap() {
+  if (!window.L) return;
+  if (!bmap) {
+    bmap = L.map("bmap", { zoomControl: false, maxZoom: 16 }).setView([50.636, 3.062], 14);
+    L.control.zoom({ position: "bottomright" }).addTo(bmap);
+    const dark = matchMedia("(prefers-color-scheme: dark)").matches ? "Dark" : "Light";
+    const esri = n => `https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/${n}/MapServer/tile/{z}/{y}/{x}`;
+    L.tileLayer(esri(`World_${dark}_Gray_Base`), { maxZoom: 16, maxNativeZoom: 16, attribution: "Fond de carte &copy; Esri, HERE, Garmin, &copy; contributeurs OpenStreetMap" }).addTo(bmap);
+    L.tileLayer(esri(`World_${dark}_Gray_Reference`), { maxZoom: 16, maxNativeZoom: 16 }).addTo(bmap);
+    bLayer = L.layerGroup().addTo(bmap);
+    L.marker([HOTEL_POS.lat, HOTEL_POS.lng], { icon: L.divIcon({ className: "", iconSize: [34, 34], iconAnchor: [17, 17], html: '<div class="hpin">H</div>' }), zIndexOffset: 1000 })
+      .bindPopup("<strong>Lille City Hotel</strong>57 rue de Béthune").addTo(bmap);
+  }
+  drawBrunchMap();
+}
+function drawBrunchMap() {
+  if (!bmap) return;
+  bLayer.clearLayers();
+  const colors = { cafe: getComputedStyle(document.documentElement).getPropertyValue("--day").trim(), resto: getComputedStyle(document.documentElement).getPropertyValue("--night").trim() };
+  BRUNCHS.forEach(b => {
+    const icon = L.divIcon({ className: "", iconSize: [22, 22], iconAnchor: [11, 11], popupAnchor: [0, -10],
+      html: `<div class="bpin ${bSel === b.name ? "on" : ""}" style="--c:${colors[b.k]}"></div>` });
+    const m = L.marker([b.lat, b.lng], { icon, title: b.name }).addTo(bLayer);
+    const dh = meters(HOTEL_POS, b), dm = myPos ? meters(myPos, b) : null;
+    m.bindPopup(`<strong>${esc(b.name)}</strong>${b.k === "cafe" ? "Café" : "Resto"}, dimanche ${esc(b.hours)}<br>${walkMin(dh)} min de l’hôtel${dm != null ? `, ${walkMin(dm)} min de vous` : ""}<br>${b.resa === "oui" ? "✓ Réservable" : b.resa === "non" ? "Sans réservation" : "Réservation à vérifier"}<br><a href="${brunchWalk(b)}" target="_blank" rel="noopener">Itinéraire à pied</a> · <a href="${brunchTa(b)}" target="_blank" rel="noopener">TripAdvisor</a>`);
+    m.on("click", () => { bSel = b.name; renderBmapList(); });
+    bMarkers[b.name] = m;
+  });
+  renderBmapList();
+}
+function renderBmapList() {
+  const ref = myPos || HOTEL_POS;
+  $("bmap-from").textContent = myPos ? "Depuis votre position. Touchez une adresse pour la voir." : "Depuis le Lille City Hotel. Touchez une adresse pour la voir.";
+  $("bmap-locate").textContent = myPos ? "Ma position est suivie" : "Afficher ma position";
+  const list = BRUNCHS.map(b => ({ ...b, d: meters(ref, b) })).sort((a, b) => a.d - b.d);
+  $("bmap-list").innerHTML = list.map(b => `<li class="k-${b.k}">
+      <button type="button" class="stop-btn" data-bfocus="${esc(b.name)}" aria-current="${bSel === b.name}">
+        <span class="num">${b.k === "cafe" ? "C" : "R"}</span>
+        <span class="stop-name">${esc(b.name)}<small>${b.k === "cafe" ? "Café" : "Resto"}, ${esc(b.hours)}${b.resa === "oui" ? ", réservable" : ""}</small></span>
+        <span class="stop-time">${walkMin(b.d)} min</span>
+      </button>
+    </li>`).join("");
+}
+function focusBrunch(name) {
+  const b = BRUNCHS.find(x => x.name === name); if (!b || !bmap) return;
+  bSel = name; drawBrunchMap();
+  bmap.flyTo([b.lat, b.lng], 16, { duration: .8 });
+  setTimeout(() => bMarkers[name]?.openPopup(), 850);
+  document.querySelector(`[data-bfocus="${CSS.escape(name)}"]`)?.scrollIntoView({ block: "nearest", behavior: "smooth" });
+}
+$("bmap-list").addEventListener("click", e => { const b = e.target.closest("[data-bfocus]"); if (b) focusBrunch(b.dataset.bfocus); });
+$("bmap-locate").addEventListener("click", () => {
+  const msg = $("bmap-msg");
+  if (!navigator.geolocation) { msg.textContent = "La localisation n’est pas disponible sur cet appareil."; return; }
+  if (watchId != null) return;
+  msg.textContent = "Recherche de votre position…";
+  let first = true;
+  watchId = navigator.geolocation.watchPosition(p => {
+    myPos = { lat: p.coords.latitude, lng: p.coords.longitude };
+    msg.textContent = "";
+    if (!bmap || !window.L) { renderBmapList(); return; }
+    if (!meMarker) meMarker = L.marker([myPos.lat, myPos.lng], { icon: L.divIcon({ className: "", iconSize: [18, 18], iconAnchor: [9, 9], html: '<div class="mepin"></div>' }), zIndexOffset: 2000 }).bindPopup("Vous êtes ici").addTo(bmap);
+    else meMarker.setLatLng([myPos.lat, myPos.lng]);
+    if (first) { bmap.flyTo([myPos.lat, myPos.lng], 15, { duration: .8 }); first = false; }
+    drawBrunchMap();
+  }, err => {
+    watchId = null;
+    msg.textContent = err.code === 1 ? "Localisation refusée. Autorisez-la dans les réglages du navigateur." : "Position introuvable pour le moment. Réessayez dans un instant.";
+  }, { enableHighAccuracy: true, timeout: 15000, maximumAge: 30000 });
+});
+$("brunch-filter").addEventListener("click", e => {
+  const b = e.target.closest("[data-b]"); if (!b) return;
+  brunchFilter = b.dataset.b;
+  $("brunch-filter").querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b));
+  renderBrunch();
+});
+function locate(msgId, done) {
+  const msg = $(msgId);
+  if (!navigator.geolocation) { msg.textContent = "La localisation n’est pas disponible sur cet appareil."; return; }
+  msg.textContent = "Recherche de votre position…";
+  navigator.geolocation.getCurrentPosition(p => {
+    myPos = { lat: p.coords.latitude, lng: p.coords.longitude };
+    msg.textContent = ""; done();
+  }, err => {
+    msg.textContent = err.code === 1
+      ? "Localisation refusée. Autorisez-la dans les réglages du navigateur."
+      : "Position introuvable pour le moment. Réessayez dans un instant.";
+  }, { enableHighAccuracy: true, timeout: 10000, maximumAge: 60000 });
+}
+$("brunch-locate").addEventListener("click", () => locate("brunch-msg", renderBrunch));
+
+/* =========================================================
+   Activités
+   ========================================================= */
+let actCat = "all";
 function renderActivities() {
-  document.getElementById("activity-list").innerHTML = ACTIVITIES.map(a => {
-    const maps = "https://www.google.com/maps/search/?api=1&query=" + enc((a.mapQuery || a.name + ", " + a.where.split(" · ")[0]) + ", Lille");
+  const list = ACTIVITIES.map(a => ({ ...a, d: meters(HOTEL, a) }))
+    .filter(a => actCat === "all" || (actCat === "free" ? !!a.free : !!a[actCat]))
+    .sort((x, y) => x.d - y.d);
+  $("activity-list").innerHTML = list.map(a => {
+    const maps = `https://www.google.com/maps/dir/?api=1&origin=${enc("Lille City Hotel, 57 Rue de Béthune, Lille")}&destination=${enc(a.name + ", " + a.where + ", Lille")}&travelmode=walking`;
+    const line = (lbl, v, k) => v ? `<dt>${lbl}</dt><dd>${esc(v)}${a.free === k || a.free === "both" ? "" : ""}</dd>` : `<dt>${lbl}</dt><dd class="closed">—</dd>`;
     return `<article class="tile ${a.tone}">
       <div class="tile-head">
-        <div class="thumb"><svg viewBox="0 0 48 48" aria-hidden="true">${ACT_ICONS[a.icon]}</svg></div>
+        <div class="thumb"><svg viewBox="0 0 48 48" aria-hidden="true">${ICONS[a.icon]}</svg></div>
         <div><h3>${esc(a.name)}</h3><p class="where">${esc(a.where)}</p></div>
       </div>
-      <div class="meta"><span class="badge star">${esc(a.when)}</span><span class="badge">${esc(a.price)}</span></div>
+      <div class="meta">
+        <span class="badge dist">${walkMin(a.d)} min à pied de l’hôtel</span>
+        ${a.reservedOn ? `<span class="booked" style="margin:0">✓ Réservé</span>` : ""}
+        ${a.free ? `<span class="badge tone">Gratuit${a.free === "dim" ? " dimanche" : ""}</span>` : ""}
+      </div>
+      <dl class="hours">${line("Samedi", a.sam, "sam")}${line("Dimanche", a.dim, "dim")}</dl>
       <p class="desc">${esc(a.desc)}</p>
       <div class="actions">
-        ${a.link ? `<a class="btn primary" href="${a.link}" target="_blank" rel="noopener">${a.linkLabel || "Site officiel"}</a>` : ""}
-        <a class="btn" href="${maps}" target="_blank" rel="noopener">Plan</a>
+        ${a.link ? `<a class="btn primary" href="${a.link}" target="_blank" rel="noopener">${a.linkLabel || "En savoir plus"}</a>` : ""}
+        <a class="btn" href="${maps}" target="_blank" rel="noopener">Y aller à pied</a>
       </div>
     </article>`;
   }).join("");
 }
+$("act-types").addEventListener("click", e => {
+  const b = e.target.closest("[data-c]"); if (!b) return;
+  actCat = b.dataset.c;
+  $("act-types").querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b));
+  renderActivities();
+});
 
-/* ---------- Onglets ---------- */
-function showTab(name) {
-  const TABS = ["timing", "itineraire", "resto", "activites"];
-  if (!TABS.includes(name)) name = "timing";
-  const tabs = document.getElementById("tabs");
-  tabs.dataset.active = name;
-  tabs.style.setProperty("--i", TABS.indexOf(name));
-  document.querySelectorAll(".tab").forEach(t => t.setAttribute("aria-selected", t.dataset.tab === name));
-  document.querySelectorAll(".panel").forEach(p => p.hidden = p.id !== name);
-  if (name === "itineraire") { initMap(); renderSide(); setTimeout(() => map && map.invalidateSize(), 60); }
-}
-function go(name) { history.replaceState(null, "", "#" + name); showTab(name); }
-document.querySelectorAll(".tab").forEach(t => t.addEventListener("click", () => go(t.dataset.tab)));
-window.addEventListener("hashchange", () => showTab(location.hash.slice(1)));
-
-/* ---------- Modification ---------- */
-const dlg = document.getElementById("editor"), form = document.getElementById("edit-form");
-document.getElementById("timeline").addEventListener("click", e => {
+/* =========================================================
+   Modifier une étape
+   ========================================================= */
+const dlg = $("editor"), form = $("edit-form");
+let editingId = null;
+$("timeline").addEventListener("click", e => {
   const b = e.target.closest("button"); if (!b) return;
-  if (b.dataset.done) { state.done[b.dataset.done] = !state.done[b.dataset.done]; save(); renderTiming(); }
-  if (b.dataset.show) { go("itineraire"); setTimeout(() => { selectedId = null; select(b.dataset.show); }, 120); window.scrollTo({ top: document.querySelector(".tabs-bar").offsetTop - 10, behavior: "smooth" }); }
+  if (b.dataset.done) { state[day].done[b.dataset.done] = !state[day].done[b.dataset.done]; save(); renderTiming(); renderStatus(); }
+  if (b.dataset.show) { go(day, "itineraire"); setTimeout(() => { selectedId = null; select(b.dataset.show); }, 150); }
   if (b.dataset.edit) {
-    const s = state.steps.find(x => x.id === b.dataset.edit);
+    const s = state[day].steps.find(x => x.id === b.dataset.edit);
     editingId = s.id;
-    document.getElementById("edit-title").textContent = s.moment;
-    form.time.value = s.time; form.name.value = s.name; form.addr.value = s.addr; form.note.value = s.note; form.photo.value = s.photo || "";
+    $("edit-title").textContent = s.moment;
+    form.time.value = s.time; form.name.value = s.name; form.addr.value = s.addr; form.note.value = s.note || ""; form.photo.value = s.photo || "";
     dlg.showModal(); form.name.focus();
   }
 });
 dlg.addEventListener("close", () => {
   if (dlg.returnValue === "save" && editingId) {
-    const s = state.steps.find(x => x.id === editingId);
-    const placeChanged = s.addr !== form.addr.value.trim() || s.name !== form.name.value.trim();
+    const s = state[day].steps.find(x => x.id === editingId);
+    const moved = s.addr !== form.addr.value.trim() || s.name !== form.name.value.trim();
     s.time = form.time.value || s.time;
     s.name = form.name.value.trim(); s.addr = form.addr.value.trim(); s.note = form.note.value.trim(); s.photo = form.photo.value.trim();
-    if (placeChanged) { delete s.lat; delete s.lng; }
-    save(); render();
-    if (placeChanged) geocode(s);
+    if (moved) { delete s.lat; delete s.lng; delete s.plus; delete s.mapLink; delete s.ta; }
+    save(); renderTiming(); renderStatus();
+    if (moved) geocode(s);
   }
   editingId = null;
 });
-
-document.getElementById("reset").addEventListener("click", () => {
-  if (confirm("Effacer vos modifications et revenir au planning d’origine ?")) {
-    state = { steps: structuredClone(DEFAULT_STEPS), done: {} }; selectedId = null; save(); render(); drawMap(true);
+$("reset").addEventListener("click", () => {
+  if (confirm(`Effacer vos modifications du ${DAYS[day].label.toLowerCase()} et revenir au planning d’origine ?`)) {
+    state[day] = freshDay(day); selectedId = null; save(); show(day, tab);
   }
 });
 
-function render() { renderTiming(); if (map) { renderSide(); drawMap(false); computeLegs(); } }
-
-if ("serviceWorker" in navigator && location.protocol === "https:") {
-  navigator.serviceWorker.register("sw.js").catch(() => {});
-}
-renderRestos();
-renderActivities();
-showTab(location.hash.slice(1));
-render();
-setInterval(() => { if (!dlg.open) renderTiming(); }, 30000);
+/* =========================================================
+   Démarrage
+   ========================================================= */
+if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("sw.js").catch(() => {});
+show(...fromHash());
+setInterval(() => {
+  if (dlg.open) return;
+  renderStatus();
+  if (tab === "timing") renderTiming();
+}, 30000);
 </script>
 </body>
 </html>
